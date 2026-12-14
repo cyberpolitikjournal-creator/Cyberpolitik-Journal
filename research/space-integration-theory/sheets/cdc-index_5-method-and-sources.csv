@@ -1,0 +1,21 @@
+Item,Description
+Purpose,"Harmonized Space Integration Theory (SIT) index of digital-citizenship integration for the 46 Council of Europe member states, as of December 2026."
+Degree of Integration (DoI),Mean of three dimensions: D1 Infrastructure = UN Telecommunication Infrastructure Index; D4 Societal = mean of ITU internet users (%) and UN E-Participation Index; D5 Normative (digital state) = UN Online Services Index.
+Integration Capacity (IC),"Mean of four dimensions: C1 Human capital = mean of UN Human Capital Index, Eurostat basic digital skills (%) and PISA 2022 score; C3 Protection = mean of ITU GCI 2024 tier score and Safer Internet Centre score; C4 Rights = mean of Freedom in the World 2026 and RSF World Press Freedom Index 2026; C5 Resources = public education spending score."
+Capacity Gap (ICG),ICG = IC − DoI. Negative = capacity deficit (integration outpaces capacity). Positive = capacity surplus.
+Rescaling,"UN indices × 100. PISA score = (mean of math, reading, science − 350) / 2, capped 0–100. GCI tier 1–5 = 100, 75, 50, 25, 0. SIC: full Safer Internet Centre 100, SIC+ only 50, none 0. Spending score = % of GDP / 7 × 100, capped at 100."
+Missing data,"Dimension and index scores average the indicators available. Confidence: High = at most 1 of the 4 partial-coverage indicators (digital skills, PISA, RSF, spending) missing; Medium = 2; Low = 3 or more."
+Not covered,"Curricular (D2), pedagogical (D3) and governance (C2) dimensions of the 60-item Türkiye instrument have no harmonized open data for all 46 states and are not scored here. Scores are therefore not comparable with the 60-item Türkiye case study."
+ICG caveat,A small gap can mean balanced high integration or balanced low integration. Read the ICG ranking together with the DoI–IC type.
+Typology,"Countries split at the 46-country medians of DoI and IC: Governed integration (high, high), Overextended integration (high DoI, low IC), Latent capacity (low DoI, high IC), Nascent integration (low, low)."
+Source: UN E-Government Survey 2024,"Technical Appendix, Tables 2.3–2.4 (OSI, TII, HCI, EPI): https://desapublications.un.org/sites/default/files/publications/2024-10/Technical%20Appendix%20%28Web%20version%29%2030102024.pdf"
+Source: ITU internet users,"ITU ""Individuals using the Internet"", as compiled at https://en.wikipedia.org/wiki/List_of_countries_by_number_of_Internet_users (to be checked against datahub.itu.int)"
+Source: Eurostat digital skills,"Digital Skills Indicator 2.0, latest year (2025), via EIGE: https://eige.europa.eu/gender-statistics/dgs/beta-table/view?code=eustrat_epsr_spi__tepsr_sp410_comp"
+Source: PISA 2022,"OECD PISA 2022 mean scores, as compiled at https://en.wikipedia.org/wiki/Programme_for_International_Student_Assessment"
+Source: ITU GCI 2024,"Global Cybersecurity Index 2024, tier annex: https://www.itu.int/en/ITU-D/Cybersecurity/Documents/GCIv5/2401416_1b_Global-Cybersecurity-Index-E.pdf"
+Source: Safer Internet Centres,"Better Internet for Kids, SIC list: https://better-internet-for-kids.europa.eu/en/sic"
+Source: Freedom in the World 2026,https://freedomhouse.org/countries/freedom-world/scores
+Source: RSF 2026,"RSF World Press Freedom Index 2026, as compiled at https://en.wikipedia.org/wiki/World_Press_Freedom_Index (to be checked against rsf.org/en/index)"
+Source: Education spending,"World Bank, government expenditure on education (% of GDP), as compiled at https://en.wikipedia.org/wiki/List_of_countries_by_spending_on_education_as_percentage_of_GDP"
+Secondary compilations,"ITU internet users, PISA, RSF and education spending were taken from Wikipedia compilations that cite the original providers. Check each against the provider before publication."
+Static sheets,"Rankings and Typology hold values copied from the Index formulas on 11 December 2026. If you change an indicator, the Index sheet updates; the Rankings and Typology sheets do not. The chart on Typology labels the countries that have a position (right, left, above, below) in its Label column."

@@ -1,0 +1,53 @@
+"Type (split at the 46-country medians: DoI 85.2, IC 75.0)",Countries,Count,,
+"Governed integration (High DoI, high IC)","Austria, Denmark, Estonia, Finland, France, Germany, Iceland, Ireland, Lithuania, Luxembourg, Malta, Netherlands, Norway, Poland, Slovenia, Spain, Sweden, United Kingdom",18,,
+"Overextended integration (High DoI, low IC)","Latvia, Serbia, Switzerland, Türkiye, Ukraine",5,,
+"Latent capacity (Low DoI, high IC)","Belgium, Cyprus, Czechia, Italy, Portugal",5,,
+"Nascent integration (Low DoI, low IC)","Albania, Andorra, Armenia, Azerbaijan, Bosnia and Herzegovina, Bulgaria, Croatia, Georgia, Greece, Hungary, Liechtenstein, Monaco, Montenegro, North Macedonia, Republic of Moldova, Romania, San Marino, Slovakia",18,,
+,,,,
+Country,DoI,IC,Type,Label
+Albania,79.4,57.1,Nascent integration,
+Andorra,71.6,49.4,Nascent integration,
+Armenia,83.7,61.2,Nascent integration,
+Austria,89.0,79.6,Governed integration,
+Azerbaijan,75.3,36.9,Nascent integration,
+Belgium,77.5,87.6,Latent capacity,right
+Bosnia and Herzegovina,66.0,50.0,Nascent integration,
+Bulgaria,81.2,64.6,Nascent integration,
+Croatia,80.5,72.5,Nascent integration,
+Cyprus,73.0,76.2,Latent capacity,right
+Czechia,80.3,78.3,Latent capacity,right
+Denmark,99.6,87.7,Governed integration,
+Estonia,97.0,86.9,Governed integration,
+Finland,93.5,92.6,Governed integration,
+France,87.1,83.1,Governed integration,
+Georgia,72.4,47.1,Nascent integration,
+Germany,93.4,81.9,Governed integration,
+Greece,81.6,72.6,Nascent integration,
+Hungary,76.2,71.5,Nascent integration,
+Iceland,95.9,91.3,Governed integration,
+Ireland,92.7,76.5,Governed integration,
+Italy,81.3,75.9,Latent capacity,right
+Latvia,87.6,73.5,Overextended integration,right
+Liechtenstein,85.1,60.5,Nascent integration,
+Lithuania,90.4,75.6,Governed integration,
+Luxembourg,85.2,82.2,Governed integration,
+Malta,89.6,76.6,Governed integration,
+Monaco,65.7,49.7,Nascent integration,
+Montenegro,71.4,55.9,Nascent integration,
+Netherlands,94.8,86.7,Governed integration,
+North Macedonia,72.4,61.6,Nascent integration,
+Norway,93.5,82.6,Governed integration,
+Poland,86.3,75.3,Governed integration,
+Portugal,81.7,81.8,Latent capacity,left
+Republic of Moldova,76.3,71.6,Nascent integration,
+Romania,78.5,64.7,Nascent integration,
+San Marino,61.8,56.1,Nascent integration,
+Serbia,88.7,63.6,Overextended integration,right
+Slovakia,80.2,74.7,Nascent integration,
+Slovenia,87.3,82.0,Governed integration,
+Spain,91.6,79.5,Governed integration,
+Sweden,91.6,92.6,Governed integration,
+Switzerland,89.9,69.6,Overextended integration,left
+Türkiye,87.8,56.8,Overextended integration,right
+Ukraine,91.4,70.5,Overextended integration,right
+United Kingdom,96.4,85.0,Governed integration,

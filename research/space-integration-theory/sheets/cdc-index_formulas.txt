@@ -1,0 +1,21 @@
+Index!Country: =Indicators!A2
+Index!Degree of Integration (DoI): =AVERAGE(J2:L2)
+Index!Integration Capacity (IC): =AVERAGE(M2:P2)
+Index!Capacity Gap (ICG = IC − DoI): =C2-B2
+Index!Rank by DoI: =RANK(B2,$B$2:$B$47,0)
+Index!Rank by IC: =RANK(C2,$C$2:$C$47,0)
+Index!Rank by ICG: =RANK(D2,$D$2:$D$47,0)
+Index!DoI–IC type: =IF(B2>=MEDIAN($B$2:$B$47),IF(C2>=MEDIAN($C$2:$C$47),"Governed integration","Overextended integration"),IF(C2>=MEDIAN($C$2:$C$47),"Latent capacity","Nascent integration"))
+Index!Data confidence: =IF(Q2<=1,"High",IF(Q2=2,"Medium","Low"))
+Index!D1 Infrastructure: =Indicators!B2
+Index!D4 Societal: =AVERAGE(Indicators!C2,Indicators!D2)
+Index!D5 Normative (digital state): =Indicators!E2
+Index!C1 Human capital: =AVERAGE(Indicators!F2,Indicators!G2,Indicators!I2)
+Index!C3 Protection: =AVERAGE(Indicators!K2,Indicators!M2)
+Index!C4 Rights: =AVERAGE(Indicators!N2,Indicators!O2)
+Index!C5 Resources: =Indicators!R2
+Index!Missing core indicators (of 4): =COUNTBLANK(Indicators!G2)+COUNTBLANK(Indicators!H2)+COUNTBLANK(Indicators!O2)+COUNTBLANK(Indicators!P2)
+Indicators!PISA score (0–100): =IF(H2="","",MAX(0,MIN(100,(H2-350)/2)))
+Indicators!GCI score (0–100): =CHOOSE(J2,100,75,50,25,0)
+Indicators!SIC score (0–100): =IF(L2="Full SIC",100,IF(L2="SIC+ only",50,0))
+Indicators!Spending score (0–100): =IF(P2="","",MIN(P2/7,1)*100)
