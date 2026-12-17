@@ -9,5 +9,6 @@
 
 - Kapak, `../vol11-no22/Cover-v3` tasarımına dayanır; başlıkta derginin resmî logosu kullanıldı.
 - İç kapak ve ön sayfalar uluslararası dergi düzeninde yeniden tasarlandı (21. sayının künye bilgileri esas alındı); isimlerde akademik unvan kullanılmaz.
-- Köşeli parantezli alanlar (makale başlıkları, sayfa numaraları, sayı hakemleri, lisans) sayı kesinleşince doldurulacak.
+- Makale listesi Drive'daki 22. sayı klasöründen alındı (5 araştırma makalesi). Metinler kör hakemlik için anonim olduğundan yazar adları Word dosyalarının "oluşturan" bilgisinden çıkarıldı ve editör onayı bekliyor.
+- Köşeli parantezli alanlar (editoryal yazarı, sayfa numaraları, sayı hakemleri, lisans) sayı kesinleşince doldurulacak.
 - PDF'i yeniden üretmek için: HTML'i Chromium/Playwright ile A4, kenar boşluksuz, arka plan açık yazdırın.
