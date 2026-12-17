@@ -43,30 +43,52 @@ html,body{margin:0;padding:0;background:#8a96a0}
 .cover footer{background:var(--navy);padding:3.2mm 14mm;display:flex;justify-content:space-between;font:400 9pt Lato,sans-serif;letter-spacing:1.2px;color:#EDF4F5}
 .cover footer .url{color:#8FD9D5}
 
-/* ============== INNER PAGES (follow issue 21) ============== */
-.inner{font-family:'Times New Roman',Tinos,'Liberation Serif',serif;color:#111;font-size:11pt}
-.frame-left{position:absolute;left:12mm;top:0;bottom:24mm;width:1.6mm;background:var(--frame-blue)}
-.frame-bottom{position:absolute;left:12mm;right:0;bottom:24mm;height:.35mm;background:var(--frame-blue)}
-.season{position:absolute;right:8mm;bottom:50mm;writing-mode:vertical-rl;transform:rotate(180deg);font-size:10pt;letter-spacing:4.5px;color:#4a7ab8}
-.chev{position:absolute;right:6.5mm;bottom:23mm;width:10mm}
-.pno{position:absolute;right:8.5mm;top:118mm;font-size:10pt}
-.runfoot{position:absolute;left:12mm;right:0;bottom:29mm;text-align:center;font-size:9pt}
-.body{position:absolute;left:27mm;right:27mm;top:20mm;line-height:1.62}
-.body h4{margin:0 0 3mm 0;font-size:11pt;font-weight:700}
-.body p{margin:0}
-.body .blk{margin-bottom:6.5mm}
-.body .just{text-align:justify}
+/* ============== FRONT MATTER (international journal style) ============== */
+.fm{font-family:'EB Garamond',serif;color:#1b2430;font-size:10.5pt;line-height:1.45}
+.fm .runfoot{position:absolute;left:24mm;right:24mm;bottom:12mm;display:flex;justify-content:space-between;align-items:center;border-top:.3mm solid #c9d3da;padding-top:2.2mm;font:400 7.6pt Lato,sans-serif;letter-spacing:1.4px;color:#5b6b78;text-transform:uppercase}
+.fm .runfoot .pn{font:500 9pt 'EB Garamond',serif;letter-spacing:0;color:#1b2430;text-transform:none}
+.fm .wrap{position:absolute;left:24mm;right:24mm;top:19mm;bottom:22mm}
+.fm h1.pagehead{margin:0;font:500 22pt/1.1 'EB Garamond',serif;color:var(--navy)}
+.fm .headrule{height:.6mm;background:var(--teal);width:22mm;margin:3mm 0 5.5mm 0}
+.fm .kicker{font:700 7.4pt Lato,sans-serif;letter-spacing:2.4px;color:var(--teal);text-transform:uppercase;margin:0 0 1.6mm 0}
+.fm .role{margin-bottom:3.6mm;break-inside:avoid}
+.fm .person{margin:0 0 .7mm 0}
+.fm .person .nm{font-weight:600}
+.fm .person .af{display:block;font-style:italic;color:#4a5866;font-size:9.6pt;line-height:1.3}
+.fm .cols2{column-count:2;column-gap:10mm}
+.fm .cols2 .person{break-inside:avoid;page-break-inside:avoid;display:inline-block;width:100%}
+.fm .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 10mm}
+.fm .sep{height:.3mm;background:#d5dde3;margin:1mm 0 3.6mm 0}
+.fm p{margin:0 0 2.6mm 0;text-align:justify;hyphens:auto}
+.fm .ph{color:#8696a3;font-style:italic}
+.fm .info{margin-bottom:5.2mm;break-inside:avoid}
+.fm .info h3{margin:0 0 1.4mm 0;font:700 7.6pt Lato,sans-serif;letter-spacing:2.2px;color:var(--navy);text-transform:uppercase}
+.fm ul.ix{margin:0;padding:0;list-style:none;column-count:2;column-gap:10mm}
+.fm ul.ix li{margin:0 0 .8mm 0;padding-left:3.5mm;position:relative}
+.fm ul.ix li:before{content:"";position:absolute;left:0;top:2.2mm;width:1.4mm;height:1.4mm;background:var(--aqua)}
 /* title page */
-.title-logo{position:absolute;left:27mm;right:27mm;top:24mm}
-.title-logo img{width:100%;display:block}
-.title-logo .under{height:.4mm;background:#222;margin-top:1.5mm}
-.title-tag{position:absolute;left:27mm;right:27mm;top:118mm;color:var(--word-blue);font-size:11pt}
-.title-vol{position:absolute;left:27mm;right:27mm;top:128mm;color:var(--word-blue);font-size:11pt;font-weight:700}
-.title-url{position:absolute;left:27mm;top:148mm;color:var(--word-blue);font-size:10pt;font-weight:700}
+.tp{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.tp .top{margin-top:34mm;width:132mm}
+.tp .top img{width:100%;display:block}
+.tp .rule2{width:132mm;margin-top:6mm;border-top:.35mm solid var(--navy);border-bottom:.35mm solid var(--navy);height:1.4mm}
+.tp .sub{margin-top:6mm;width:132mm;font:italic 400 12.5pt/1.4 'EB Garamond',serif;color:#3E5263}
+.tp .issue{margin-top:34mm}
+.tp .issue .vn{font:500 30pt/1.1 'EB Garamond',serif;color:var(--navy)}
+.tp .issue .ss{margin-top:3mm;font:700 9pt Lato,sans-serif;letter-spacing:4px;color:var(--teal)}
+.tp .bottom{position:absolute;bottom:24mm;left:24mm;right:24mm;border-top:.3mm solid #c9d3da;padding-top:5mm;font:400 8.4pt/1.6 Lato,sans-serif;letter-spacing:.6px;color:#3E5263}
+.tp .bottom b{color:var(--navy);letter-spacing:1.6px}
+/* contents */
+.toc .sec2{margin:6mm 0 2.5mm 0;display:flex;align-items:center;gap:3mm}
+.toc .sec2 h3{margin:0;font:700 7.6pt Lato,sans-serif;letter-spacing:2.2px;color:var(--navy);text-transform:uppercase;white-space:nowrap}
+.toc .sec2 .r{flex:1;height:.3mm;background:var(--teal)}
+.toc .entry{display:grid;grid-template-columns:1fr 12mm;gap:4mm;margin-bottom:3.4mm;break-inside:avoid}
+.toc .entry .t{font:500 11.5pt/1.3 'EB Garamond',serif;color:var(--navy)}
+.toc .entry .a{display:block;margin-top:.6mm;font:700 7.8pt Lato,sans-serif;letter-spacing:.8px;color:var(--teal);text-transform:uppercase}
+.toc .entry .pg{text-align:right;font:500 11pt 'EB Garamond',serif;color:#1b2430}
+.toc .entry.ph .t,.toc .entry.ph .a,.toc .entry.ph .pg{color:#8696a3;font-style:italic}
 </style>
 </head>
 <body>
-
 <!-- ====================== 1. FRONT COVER ====================== -->
 <section class="page cover">
   <div class="issn-top">ISSN 2587-1218</div>
@@ -116,139 +138,163 @@ html,body{margin:0;padding:0;background:#8a96a0}
   </footer>
 </section>
 
-<!-- ====================== 2. INNER TITLE PAGE ====================== -->
-<section class="page inner">
-  <div class="frame-left"></div><div class="frame-bottom"></div>
-  <div class="title-logo"><img src="assets/logo-cyberpolitik.png" alt="Cyberpolitik Journal – Siber Politikalar Dergisi"><div class="under"></div></div>
-  <div class="title-tag">A Peer Review International E-Journal on Cyberpolitics, Cybersecurity and Human Rights</div>
-  <div class="title-vol">Volume 11, Number 22, Winter 2026</div>
-  <div class="title-url">www.cyberpolitikjournal.org</div>
-</section>
 
-<!-- ====================== 3. FRONT MATTER i ====================== -->
-<section class="page inner">
-  <div class="frame-left"></div><div class="frame-bottom"></div>
-  <div class="pno">i</div>
-  <div class="season">Winter 2026</div>
-  <svg class="chev" viewBox="0 0 40 34"><path d="M4 2 L20 14 L36 2" fill="none" stroke="#4a7ab8" stroke-width="3.2"/><path d="M4 11 L20 23 L36 11" fill="none" stroke="#4a7ab8" stroke-width="3.2"/><path d="M4 20 L20 32 L36 20" fill="none" stroke="#4a7ab8" stroke-width="3.2"/></svg>
-  <div class="runfoot"><i>Cyberpolitik</i> Journal Vol. 11, No. 22, www.cyberpolitikjournal.org</div>
-  <div class="body">
-    <div class="blk"><h4>ABOUT THE JOURNAL</h4></div>
-    <div class="blk">
-      <p><b>Editor-in-Chief / Editör:</b> Prof. Dr. Nezir Akyeşilmen (Selçuk University)</p>
-      <p><b>Associate Editor / Eş-editör:</b> Prof. Dr. Bilal Sambur (Yıldırım Beyazıt University)</p>
+<!-- ====================== 2. TITLE PAGE ====================== -->
+<section class="page fm">
+  <div class="tp">
+    <div class="top"><img src="assets/logo-cyberpolitik.png" alt="Cyberpolitik Journal – Siber Politikalar Dergisi"></div>
+    <div class="rule2"></div>
+    <div class="sub">A Peer-Reviewed International E-Journal on<br>Cyberpolitics, Cybersecurity and Human Rights</div>
+    <div class="issue">
+      <div class="vn">Volume 11 · Number 22</div>
+      <div class="ss">WINTER 2026</div>
     </div>
-    <div class="blk">
-      <h4>Assistant Editors / Yardımcı Editörler:</h4>
-      <p>Dr. Vanessa Tinker (Collegium Civitas) (Poland)</p>
-      <p>Assoc. Prof. Dr. Mehmet Emin Erendor (Adana Bilim ve Teknoloji Üniversitesi) (Türkiye)</p>
-    </div>
-    <div class="blk">
-      <h4>Book/Article Reviews – Kitap/Makale Değerlendirme</h4>
-      <p>Özgün Özger (Association for Human Rights Education)</p>
-      <p>Adem Bozkurt (Association for Human Rights Education)</p>
-      <p>Mete Kızılkaya (Association for Human Rights Education)</p>
-    </div>
-    <div class="blk">
-      <h4>Editorial Board:</h4>
-      <p>Prof. Dr. Pardis Moslemzadeh Tehrani (University of Malaya) (Malaysia)</p>
-      <p>Prof. Dr. Hüseyin Bağcı (Middle East Technical University) (Türkiye)</p>
-      <p>Prof. Dr. Javaid Rehman (SOAS, University of London) (UK)</p>
-      <p>Prof. Dr. İhsan D. Dağı (Middle East Technical University) (Türkiye)</p>
-      <p>Prof. Dr. Murat Çemrek (Necmettin Erbakan University) (Türkiye)</p>
-      <p>Prof. Dr. Fuad Jomma (University of Szczecin) (Poland)</p>
-      <p>Assoc. Prof. Murat Tümay (School of Law, Istanbul Medeniyet University) (Türkiye)</p>
-      <p>Dr. Carla Buckley (School of Law, University of Nottingham) (UK)</p>
-      <p>Dr. Lella Nouri (College of Law and Criminology, Swansea University) (UK)</p>
-    </div>
-    <div class="blk">
-      <h4>International Advisory Board:</h4>
-      <p>Prof. Dr. Michael Freeman (University of Essex) (UK)</p>
-      <p>Prof. Dr. Ramazan Gözen (Marmara University) (Türkiye)</p>
-      <p>Prof. Dr. Mohd Ikbal Abdul Wahab (International Islamic University of Malaysia) (Malaysia)</p>
-      <p>Prof. Dr. Farid Suhaib (International Islamic University of Malaysia) (Malaysia)</p>
-      <p>Prof. Dr. Sandra Thompson (University of Houston) (USA)</p>
-      <p>Prof. Dr. Mehmet Asutay (University of Durham) (UK)</p>
-      <p>Prof. Dr. Marco Ventura (Italy)</p>
-      <p>Prof. Dr. F. Javier D. Revorio (University of Castilla-La Mancha, Toledo) (Spain)</p>
+    <div class="bottom">
+      Published on behalf of the <b>ASSOCIATION FOR HUMAN RIGHTS EDUCATION</b><br>
+      İnsan Hakları Eğitimi Derneği<br>
+      ISSN 2587-1218 &nbsp;·&nbsp; www.cyberpolitikjournal.org
     </div>
   </div>
 </section>
 
-<!-- ====================== 4. FRONT MATTER ii ====================== -->
-<section class="page inner">
-  <div class="frame-left"></div><div class="frame-bottom"></div>
-  <div class="pno">ii</div>
-  <div class="season">Winter 2026</div>
-  <svg class="chev" viewBox="0 0 40 34"><path d="M4 2 L20 14 L36 2" fill="none" stroke="#4a7ab8" stroke-width="3.2"/><path d="M4 11 L20 23 L36 11" fill="none" stroke="#4a7ab8" stroke-width="3.2"/><path d="M4 20 L20 32 L36 20" fill="none" stroke="#4a7ab8" stroke-width="3.2"/></svg>
-  <div class="runfoot"><i>Cyberpolitik</i> Journal Vol. 11, No. 22, www.cyberpolitikjournal.org</div>
-  <div class="body">
-    <div class="blk">
-      <p>Prof. Dr. Andrzej Bisztyga (Katowice School of Economics) (Poland)</p>
-      <p>Prof. Dr. Marjolein van den Brink (Netherlands)</p>
-      <p>Prof. Dr. Cristina Vanberghen (European Commission)</p>
-      <p>Assoc. Prof. Dr. Sonny Zulhuda (International Islamic University Malaysia)</p>
-      <p>Assoc. Prof. Dr. Khuram Ikbal (Quaid-i-Azam University) (Islamabad)</p>
-      <p>Assoc. Prof. Dr. Mahyuddin Bin Daud (International Islamic University Malaysia)</p>
-      <p>Dr. Sarkis Karaguezian (Haigazian University) (Lebanon)</p>
-      <p>Dr. Yonah Welker (Massachusetts Institute of Technology) (USA)</p>
+<!-- ====================== 3. EDITORIAL TEAM ====================== -->
+<section class="page fm">
+  <div class="wrap">
+    <h1 class="pagehead">Editorial Team</h1>
+    <div class="headrule"></div>
+
+    <div class="grid2">
+      <div>
+        <div class="role"><p class="kicker">Editor-in-Chief</p>
+          <p class="person"><span class="nm">Nezir Akyeşilmen</span><span class="af">Selçuk University, Türkiye</span></p></div>
+        <div class="role"><p class="kicker">Associate Editor</p>
+          <p class="person"><span class="nm">Bilal Sambur</span><span class="af">Ankara Yıldırım Beyazıt University, Türkiye</span></p></div>
+        <div class="role"><p class="kicker">Issue Editor</p>
+          <p class="person"><span class="nm">Kamil Tarhan</span><span class="af">Social Sciences University of Ankara, Türkiye</span></p></div>
+      </div>
+      <div>
+        <div class="role"><p class="kicker">Assistant Editors</p>
+          <p class="person"><span class="nm">Vanessa Tinker</span><span class="af">Collegium Civitas, Poland</span></p>
+          <p class="person"><span class="nm">Mehmet Emin Erendor</span><span class="af">Adana Alparslan Türkeş Science and Technology University, Türkiye</span></p></div>
+        <div class="role"><p class="kicker">Book and Article Review Editors</p>
+          <p class="person"><span class="nm">Özgün Özger</span><span class="af">Association for Human Rights Education</span></p>
+          <p class="person"><span class="nm">Adem Bozkurt</span><span class="af">Association for Human Rights Education</span></p>
+          <p class="person"><span class="nm">Mete Kızılkaya</span><span class="af">Association for Human Rights Education</span></p></div>
+      </div>
     </div>
-    <div class="blk" style="margin-top:10mm">
-      <h4>Owner/Sahibi</h4>
-      <p>On behalf of Association for Human Rights Education / İnsan Hakları Eğitimi Derneği adına</p>
-      <p>Prof. Dr. Nezir Akyeşilmen</p>
+
+    <div class="sep"></div>
+    <p class="kicker">Editorial Board</p>
+    <div class="cols2" style="margin-bottom:3mm">
+      <p class="person"><span class="nm">Hüseyin Bağcı</span><span class="af">Middle East Technical University, Türkiye</span></p>
+      <p class="person"><span class="nm">Carla Buckley</span><span class="af">School of Law, University of Nottingham, UK</span></p>
+      <p class="person"><span class="nm">Murat Çemrek</span><span class="af">Necmettin Erbakan University, Türkiye</span></p>
+      <p class="person"><span class="nm">İhsan D. Dağı</span><span class="af">Middle East Technical University, Türkiye</span></p>
+      <p class="person"><span class="nm">Fuad Jomma</span><span class="af">University of Szczecin, Poland</span></p>
+      <p class="person"><span class="nm">Pardis Moslemzadeh Tehrani</span><span class="af">University of Malaya, Malaysia</span></p>
+      <p class="person"><span class="nm">Lella Nouri</span><span class="af">College of Law and Criminology, Swansea University, UK</span></p>
+      <p class="person"><span class="nm">Javaid Rehman</span><span class="af">SOAS, University of London, UK</span></p>
+      <p class="person"><span class="nm">Murat Tümay</span><span class="af">School of Law, Istanbul Medeniyet University, Türkiye</span></p>
     </div>
-    <div class="blk">
-      <h4>Issue Editor</h4>
-      <p class="ph" style="color:#7b8d99">[Issue editor – to be confirmed]</p>
-    </div>
-    <div class="blk">
-      <h4>Peer Review</h4>
-      <p class="just">All articles in this journal have undergone meticulous peer review, based on refereeing by anonymous referees. All peer review is double blind and submission is online. All submitted papers (other than book and article reviews) are peer reviewed.</p>
-    </div>
-    <div class="blk">
-      <h4>The Journal</h4>
-      <p>The languages of the Journal are both Turkish and English.</p>
-    </div>
-    <div class="blk">
-      <h4>ISSN 2587-1218</h4>
-      <p class="just"><i>Cyberpolitik</i> (CP) aims to publish peer-reviewed scholarly articles and reviews as well as significant developments regarding cyber world, cybersecurity, cyberpolitics and human rights.</p>
+
+    <div class="sep"></div>
+    <p class="kicker">International Advisory Board</p>
+    <div class="cols2">
+      <p class="person"><span class="nm">Mehmet Asutay</span><span class="af">Durham University, UK</span></p>
+      <p class="person"><span class="nm">Andrzej Bisztyga</span><span class="af">Katowice School of Economics, Poland</span></p>
+      <p class="person"><span class="nm">Marjolein van den Brink</span><span class="af">Netherlands</span></p>
+      <p class="person"><span class="nm">Mahyuddin Bin Daud</span><span class="af">International Islamic University Malaysia</span></p>
+      <p class="person"><span class="nm">Michael Freeman</span><span class="af">University of Essex, UK</span></p>
+      <p class="person"><span class="nm">Ramazan Gözen</span><span class="af">Marmara University, Türkiye</span></p>
+      <p class="person"><span class="nm">Khuram Ikbal</span><span class="af">Quaid-i-Azam University, Pakistan</span></p>
+      <p class="person"><span class="nm">Sarkis Karaguezian</span><span class="af">Haigazian University, Lebanon</span></p>
+      <p class="person"><span class="nm">F. Javier D. Revorio</span><span class="af">University of Castilla-La Mancha, Spain</span></p>
+      <p class="person"><span class="nm">Farid Suhaib</span><span class="af">International Islamic University Malaysia</span></p>
+      <p class="person"><span class="nm">Sandra Thompson</span><span class="af">University of Houston, USA</span></p>
+      <p class="person"><span class="nm">Cristina Vanberghen</span><span class="af">European Commission</span></p>
+      <p class="person"><span class="nm">Marco Ventura</span><span class="af">Italy</span></p>
+      <p class="person"><span class="nm">Mohd Ikbal Abdul Wahab</span><span class="af">International Islamic University Malaysia</span></p>
+      <p class="person"><span class="nm">Yonah Welker</span><span class="af">Massachusetts Institute of Technology, USA</span></p>
+      <p class="person"><span class="nm">Sonny Zulhuda</span><span class="af">International Islamic University Malaysia</span></p>
     </div>
   </div>
+  <div class="runfoot"><span>Cyberpolitik Journal · Vol. 11, No. 22 · Winter 2026</span><span class="pn">i</span></div>
 </section>
 
-<!-- ====================== 5. FRONT MATTER iii ====================== -->
-<section class="page inner">
-  <div class="frame-left"></div><div class="frame-bottom"></div>
-  <div class="pno">iii</div>
-  <div class="season">Winter 2026</div>
-  <svg class="chev" viewBox="0 0 40 34"><path d="M4 2 L20 14 L36 2" fill="none" stroke="#4a7ab8" stroke-width="3.2"/><path d="M4 11 L20 23 L36 11" fill="none" stroke="#4a7ab8" stroke-width="3.2"/><path d="M4 20 L20 32 L36 20" fill="none" stroke="#4a7ab8" stroke-width="3.2"/></svg>
-  <div class="runfoot"><i>Cyberpolitik</i> Journal Vol. 11, No. 22, www.cyberpolitikjournal.org</div>
-  <div class="body">
-    <div class="blk" style="margin-top:10mm">
-      <h4>Indexing/Endeksler</h4>
-      <p style="margin-bottom:4mm"><i>Cyberpolitik Journal</i> is being indexed by;</p>
-      <p>* Academia Social Science Index (ASOS),</p>
-      <p>* Scientific Indexing Services (SIS),</p>
-      <p>* Eurasian Scientific Journal Index (ESJIndex),</p>
-      <p>* Index Copernicus International (ICI), (ICV 2017=64.65)</p>
-      <p>* Directory of Research Journal Indexing (DRJI).</p>
-      <p>* JournalTOCs.</p>
-      <p>* Open-Web.info.</p>
-      <p>* Google Scholar</p>
+<!-- ====================== 4. ABOUT THE JOURNAL ====================== -->
+<section class="page fm">
+  <div class="wrap">
+    <h1 class="pagehead">About the Journal</h1>
+    <div class="headrule"></div>
+
+    <div class="info"><h3>Aims and Scope</h3>
+      <p><i>Cyberpolitik Journal</i> (CP) publishes peer-reviewed scholarly articles and reviews, as well as analyses of significant developments, on the cyber world, cybersecurity, cyberpolitics and human rights.</p></div>
+
+    <div class="info"><h3>Sections</h3>
+      <p><b>Research Articles.</b> Each volume publishes a selection of articles covering aspects of cyberpolitics and human rights with a broad universal focus.</p>
+      <p><b>Opinions.</b> Commentary on recent developments in cybersecurity, cyberpolitics and human rights.</p>
+      <p><b>Article and Book Reviews.</b> Reviews of books and articles on cyberpolitics, cybersecurity and human rights.</p>
+      <p><b>Cyberpolitik Award.</b> Each year one Cyberpolitik prize is awarded for the best article published in the previous year.</p></div>
+
+    <div class="info"><h3>Peer Review</h3>
+      <p>All submissions other than book and article reviews undergo double-blind peer review by anonymous referees. Submission is online.</p></div>
+
+    <div class="info"><h3>Languages</h3>
+      <p>The journal publishes in English and Turkish.</p></div>
+
+    <div class="info"><h3>Indexing and Abstracting</h3>
+      <ul class="ix">
+        <li>Academia Social Science Index (ASOS)</li>
+        <li>Directory of Research Journal Indexing (DRJI)</li>
+        <li>Eurasian Scientific Journal Index (ESJIndex)</li>
+        <li>Google Scholar</li>
+        <li>Index Copernicus International (ICV 2017: 64.65)</li>
+        <li>JournalTOCs</li>
+        <li>Open-Web.info</li>
+        <li>Scientific Indexing Services (SIS)</li>
+      </ul></div>
+
+    <div class="info"><h3>Referees of This Issue</h3>
+      <p class="ph">[The editors thank the following referees for their contribution to this issue – names to be confirmed]</p></div>
+
+    <div class="grid2" style="margin-top:2mm">
+      <div class="info"><h3>Owner and Publisher</h3>
+        <p style="text-align:left">Nezir Akyeşilmen, on behalf of the Association for Human Rights Education (İnsan Hakları Eğitimi Derneği)</p></div>
+      <div class="info"><h3>Identifiers</h3>
+        <p style="text-align:left">ISSN 2587-1218<br>www.cyberpolitikjournal.org</p></div>
     </div>
-    <div class="blk">
-      <h4>Issue Referees / Sayı Hakemleri</h4>
-      <p class="ph" style="color:#7b8d99">[Referees of Issue 22 – to be confirmed]</p>
-    </div>
-    <div class="blk">
-      <h4><i>Cyberpolitik</i> consists of the following sections:</h4>
-      <p class="just"><b>Research Articles:</b> Each Volume would publish a selection of Articles covering aspects of cyber politics and human rights with a broad universal focus.</p>
-      <p class="just"><b>Comments:</b> This section would cover recent developments in the field of cybersecurity, cyber politics and human rights.</p>
-      <p class="just"><b>Book/Article Reviews:</b> Each Volume aims to review books on cyber politics, cybersecurity and human rights.</p>
-      <p class="just"><b>Cyberpolitik Award:</b> Each year one ‘Cyberpolitik’ prize will be awarded, for the best article from material published in the previous year.</p>
-    </div>
+    <div class="info"><h3>Copyright and Licence</h3>
+      <p class="ph">[Licence statement, e.g. Creative Commons licence – to be confirmed]</p></div>
   </div>
+  <div class="runfoot"><span>Cyberpolitik Journal · Vol. 11, No. 22 · Winter 2026</span><span class="pn">ii</span></div>
+</section>
+
+<!-- ====================== 5. CONTENTS ====================== -->
+<section class="page fm toc">
+  <div class="wrap">
+    <h1 class="pagehead">Contents</h1>
+    <div class="headrule"></div>
+
+    <div class="entry ph"><span class="t">Editorial<span class="a">[Author]</span></span><span class="pg">[ ]</span></div>
+
+    <div class="sec2"><h3>Research Articles / Araştırma Makaleleri</h3><div class="r"></div></div>
+    <div class="entry"><span class="t">Space Integration Theory: Theorizing Digital–Physical Integration in International Relations<span class="a">Nezir Akyeşilmen</span></span><span class="pg">1</span></div>
+    <div class="entry ph"><span class="t">[Research article title]<span class="a">[Author]</span></span><span class="pg">[ ]</span></div>
+    <div class="entry ph"><span class="t">[Research article title]<span class="a">[Author]</span></span><span class="pg">[ ]</span></div>
+    <div class="entry ph"><span class="t">[Research article title]<span class="a">[Author]</span></span><span class="pg">[ ]</span></div>
+
+    <div class="sec2"><h3>Opinions / Yorumlar</h3><div class="r"></div></div>
+    <div class="entry ph"><span class="t">[Opinion title]<span class="a">[Author]</span></span><span class="pg">[ ]</span></div>
+    <div class="entry ph"><span class="t">[Opinion title]<span class="a">[Author]</span></span><span class="pg">[ ]</span></div>
+
+    <div class="sec2"><h3>Article and Book Reviews / Makale ve Kitap İncelemeleri</h3><div class="r"></div></div>
+    <div class="entry ph"><span class="t">[Book title]<span class="a">[Reviewer]</span></span><span class="pg">[ ]</span></div>
+    <div class="entry ph"><span class="t">[Book title]<span class="a">[Reviewer]</span></span><span class="pg">[ ]</span></div>
+
+    <div class="sec2"><h3>Notes for Authors / Yazarlar İçin Notlar</h3><div class="r"></div></div>
+    <div class="entry ph"><span class="t">Notes for Authors<span class="a">&nbsp;</span></span><span class="pg">[ ]</span></div>
+  </div>
+  <div class="runfoot"><span>Cyberpolitik Journal · Vol. 11, No. 22 · Winter 2026</span><span class="pn">iii</span></div>
 </section>
 
 </body>
