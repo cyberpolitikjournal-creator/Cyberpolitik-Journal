@@ -4,11 +4,14 @@ Bu depo Cyberpolitik Journal'ın editoryal çalışma alanıdır. Bu depoda çal
 
 ## Dergi
 - Ad: Cyberpolitik Journal
-- Son sayı: Cilt 11, Sayı 22
-- Yayın dili / dilleri: TODO
-- Yayın sıklığı: TODO
-- Web sitesi / yayın platformu: TODO
-- ISSN / e-ISSN: TODO
+- Son sayı: Cilt 11, Sayı 22 (Kış 2026)
+- Yayın dilleri: İngilizce ve Türkçe
+- Yayın sıklığı: Yılda iki sayı (Yaz ve Kış)
+- Web sitesi / yayın platformu: http://cyberpolitikjournal.org/index.php/main (OJS; https henüz kurulu değil)
+- ISSN: 2587-1218
+- Sahibi: Nezir Akyeşilmen, İnsan Hakları Eğitimi Derneği (Association for Human Rights Education) adına
+- Lisans: Aksi belirtilmedikçe CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+- Başvuru adresi: cyberpolitik@gmail.com
 - DOI ön eki: TODO
 
 ## Klasörler
@@ -33,6 +36,8 @@ Bu depo Cyberpolitik Journal'ın editoryal çalışma alanıdır. Bu depoda çal
 - Orijinal dosyalar değiştirilmez; düzenlenmiş sürüm aynı klasöre yeni adla kaydedilir.
 
 ## Yazım ve kaynakça
-- Kaynakça stili: TODO (ör. APA 7)
-- Makale yapısı (başlık, özet uzunluğu, anahtar kelime sayısı): TODO
+- Kaynakça stili: APA 6 (21. sayı "Notes for Authors")
+- Uzunluk (dipnot ve kaynakça dahil): araştırma makalesi 5000–7000, yorum 2000–4000, kitap/makale incelemesi 500–1500 kelime
+- Özet en fazla 150 kelime, ortalama 5 anahtar kelime; 1,5 satır aralığı, sayfalar numaralı
+- Kitap incelemeleri son 5 yılda yayımlanmış eserler hakkında olmalı
 - Türkçe ve İngilizce özet zorunlu mu: TODO
