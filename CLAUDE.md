@@ -37,7 +37,7 @@ Bu depo Cyberpolitik Journal'ın editoryal çalışma alanıdır. Bu depoda çal
 
 ## Yazım ve kaynakça
 - Kaynakça stili: APA 7 (editör kararı, Aralık 2026; 21. sayıdaki "Notes for Authors" APA 6 diyordu)
-- Makale şablonu: `templates/CPJ_Article_Template_2026.docx`
+- Makale şablonu: `templates/CPJ_Article_Template_2026.docx`; hakeme giden anonim sürüm: `templates/CPJ_Article_Template_2026_Anonymous.docx`
 - Uzunluk (dipnot ve kaynakça dahil): araştırma makalesi 5000–7000, yorum 2000–4000, kitap/makale incelemesi 500–1500 kelime
 - Özet en fazla 150 kelime, ortalama 5 anahtar kelime; 1,5 satır aralığı, sayfalar numaralı
 - Kitap incelemeleri son 5 yılda yayımlanmış eserler hakkında olmalı
