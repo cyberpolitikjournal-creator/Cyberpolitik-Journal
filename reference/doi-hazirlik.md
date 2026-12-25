@@ -6,7 +6,7 @@
 `10.68055/cpj.YYYYCCSS.N`
 - `YYYY` yıl, `CC` cilt (iki hane), `SS` sayı (iki hane), `N` makalenin sayı içindeki sırası
 - Örnek: `10.68055/cpj.20261122.2` = 2026, cilt 11, sayı 22, 2. makale
-- Tek haneli cilt ve sayılar için öneri: başa sıfır (cilt 1, sayı 1, 1. makale: `cpj.20160101.1`). Editör onayı bekliyor.
+- Tek haneli cilt ve sayılarda başa sıfır konur (cilt 1, sayı 1, 1. makale: `cpj.20160101.1`). Editör onayladı.
 - Crossref son ekte tarih ve sayı bilgisi önermez, ama yasaklamaz. Verilen DOI, bilgi sonradan değişse de değiştirilmez.
 
 ## 22. sayı
@@ -14,9 +14,9 @@
 | --- | --- | --- | --- |
 | 1 | Space Integration Theory | Nezir Akyeşilmen | `10.68055/cpj.20261122.1` |
 | 2 | The Transformation of Nuclear Deterrence… | Dilnaz Saipedinova | `10.68055/cpj.20261122.2` (önceden alınmıştı) |
-| 3 | Siber Güvenliğin Teorik ve Kavramsal Çerçevesi | İdris Erdinç Demirci | `10.68055/cpj.20261122.3` |
-| 4 | John Locke ve Dijital Çağda Direnme Hakkı | Sedanur Şaşkan | `10.68055/cpj.20261122.4` |
-| 5 | Türkiye'de E-Ticaretin Pazaryeri Ağırlıklı Yapısı | Fatih Mangir | `10.68055/cpj.20261122.5` |
+| 3 | Türkiye'de E-Ticaretin Pazaryeri Ağırlıklı Yapısı | Fatih Mangir | `10.68055/cpj.20261122.3` |
+
+Yeni yazılar geldikçe 4'ten devam edilir. 1 ve 2 sabittir; diğerleri kayıt yapılana kadar değişebilir.
 
 Saipedinova makalesinin **kayıtlı** DOI'si `10.68055/cpj.20271122.2`. Kayıtlı DOI silinemez. Editör kararı: 2026 kodlu olan kullanılacak. `cpj.20261122.2` kaydedildikten sonra Crossref desteğinden 2027 kodlu DOI'nin buna yönlendirilmesi (alias) istenir.
 
