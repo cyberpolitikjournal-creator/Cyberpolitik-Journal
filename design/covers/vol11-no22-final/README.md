@@ -13,3 +13,4 @@
 - Makale listesi Drive'daki 22. sayı klasöründen alındı (5 araştırma makalesi). Metinler kör hakemlik için anonim olduğundan yazar adları Word dosyalarının "oluşturan" bilgisinden çıkarıldı ve editör onayı bekliyor.
 - Köşeli parantezli alanlar (editoryal yazarı, sayfa numaraları, sayı hakemleri) sayı kesinleşince doldurulacak.
 - PDF'i yeniden üretmek için: HTML'i Chromium/Playwright ile A4, kenar boşluksuz, arka plan açık yazdırın.
+- Sayfa numaraları cilt boyunca sürer: 21. sayı 127. sayfada bitti, 22. sayı 128. sayfadan başlar (ilk makale: Akyeşilmen).
