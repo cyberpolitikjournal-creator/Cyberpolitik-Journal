@@ -12,7 +12,7 @@ Bu depo Cyberpolitik Journal'ın editoryal çalışma alanıdır. Bu depoda çal
 - Sahibi: Nezir Akyeşilmen, İnsan Hakları Eğitimi Derneği (Association for Human Rights Education) adına
 - Lisans: Aksi belirtilmedikçe CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 - Başvuru adresi: cyberpolitik@gmail.com
-- DOI ön eki: TODO
+- DOI ön eki: 10.68055 (biçim: `10.68055/cpj.YYYYCCSS.N`; bkz. `reference/doi-hazirlik.md`)
 
 ## Klasörler
 | Klasör | Ne konur |

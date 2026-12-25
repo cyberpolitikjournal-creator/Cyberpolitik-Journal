@@ -1,31 +1,27 @@
-# DOI hazırlığı (Aralık 2026)
+# DOI düzeni
 
-**Durum:** Derginin DOI ön eki yok. Sitede incelenen makale sayfalarında dergiye ait DOI bulunmadı. Ön ek alınmadan hiçbir DOI yayımlanmaz.
+**Durum (Aralık 2026):** Dernek Crossref üyesi, ön ek **10.68055**. Henüz kayıt (deposit) yapılmadı. Kullanıcı adı ve şifre bu depoya ya da sohbete yazılmaz, yalnızca OJS'deki Crossref eklentisine girilir.
 
-## Ön ek nasıl alınır?
-Üye, dergi değil yayıncı kuruluştur: İnsan Hakları Eğitimi Derneği.
-1. **Doğrudan Crossref üyeliği.** Yıllık yayın geliri ya da gideri (hangisi yüksekse) 1.000 ABD doları ve altındaysa yıllık 200 dolar. Makale kaydı ayrıca ödenir: 1 dolar, Ocak 2027'den itibaren 0,95 dolar. 2027'de, 2024 ve öncesinde yayımlananların kaydı ücretsizdir.
-2. **Sponsor kuruluş üzerinden üyelik.** Yıllık ücreti sponsor öder, sponsorun kendi ücreti olabilir. Türkiye'deki güncel liste Crossref sitesinden doğrulanmalı.
+## Kodlama (editör kararı)
+`10.68055/cpj.YYYYCCSS.N`
+- `YYYY` yıl, `CC` cilt (iki hane), `SS` sayı (iki hane), `N` makalenin sayı içindeki sırası
+- Örnek: `10.68055/cpj.20261122.2` = 2026, cilt 11, sayı 22, 2. makale
+- Tek haneli cilt ve sayılar için öneri: başa sıfır (cilt 1, sayı 1, 1. makale: `cpj.20160101.1`). Editör onayı bekliyor.
+- Crossref son ekte tarih ve sayı bilgisi önermez, ama yasaklamaz. Verilen DOI, bilgi sonradan değişse de değiştirilmez.
 
-Kaynaklar: crossref.org/fees; crossref.org/membership/about-sponsors; "Fee update: lowering and removing DOI registration fees in January 2027" (Crossref blogu).
+## 22. sayı
+| Sıra | Makale | Yazar | DOI |
+| --- | --- | --- | --- |
+| 1 | Space Integration Theory | Nezir Akyeşilmen | `10.68055/cpj.20261122.1` |
+| 2 | The Transformation of Nuclear Deterrence… | Dilnaz Saipedinova | `10.68055/cpj.20261122.2` (önceden alınmıştı) |
+| 3 | Siber Güvenliğin Teorik ve Kavramsal Çerçevesi | İdris Erdinç Demirci | `10.68055/cpj.20261122.3` |
+| 4 | John Locke ve Dijital Çağda Direnme Hakkı | Sedanur Şaşkan | `10.68055/cpj.20261122.4` |
+| 5 | Türkiye'de E-Ticaretin Pazaryeri Ağırlıklı Yapısı | Fatih Mangir | `10.68055/cpj.20261122.5` |
 
-## Son ek kuralı
-Crossref son eke dergi adı, yıl, sayı ya da sayfa yazılmamasını önerir. Bu nedenle 7 karakterlik rastgele kodlar kullanılır (karışan 0, 1, i, l, o yok). Verilen kod bir daha değiştirilmez.
+Saipedinova makalesi için daha önce 2027 kodlu bir DOI de oluşturulmuş. Kullanılmayacak; kayıtlı olmadığı doğrulanmalı.
 
-| 22. sayı makalesi | Yazar | Son ek |
-| --- | --- | --- |
-| Space Integration Theory | Nezir Akyeşilmen | `9r3j8jk` |
-| The Transformation of Nuclear Deterrence… | Dilnaz Saipedinova | `gzsx4tw` |
-| Siber Güvenliğin Teorik ve Kavramsal Çerçevesi | İdris Erdinç Demirci | `fg4qgj4` |
-| John Locke ve Dijital Çağda Direnme Hakkı | Sedanur Şaşkan | `xmbkyjt` |
-| Türkiye'de E-Ticaretin Pazaryeri Ağırlıklı Yapısı | Fatih Mangir | `226xvdc` |
-| Editoryal | belirlenecek | `es7j3k4` |
-
-DOI biçimi: `https://doi.org/<ön ek>/<son ek>`
-
-## Ön ek gelince
-1. `CLAUDE.md` içindeki "DOI ön eki" satırı doldurulur.
-2. OJS'de DOI eklentisi açılır, ön ek girilir, her makaleye yukarıdaki son ek tek tek yazılır.
-3. Makalelerin ilk sayfasına, atıf satırına ve alt bilgisine DOI eklenir; PDF'ler yenilenir.
-4. Sayı yayımlanınca kayıt OJS'nin Crossref eklentisiyle gönderilir, her DOI bağlantısı açılarak denenir.
-5. 22. sayı bitince eski sayılar kaydedilir.
+## Kayıt adımları
+1. OJS'de DOI eklentisi açılır, ön ek girilir, her makaleye son ek (`cpj.20261122.N`) tek tek yazılır.
+2. DOI makalenin ilk sayfasına, atıf satırına ve alt bilgisine eklenir.
+3. Sayı yayımlanınca kayıt OJS'nin Crossref eklentisiyle gönderilir, her bağlantı açılarak denenir.
+4. Eski sayılar: Ocak 2027'den itibaren 2024 ve öncesinde yayımlananların kaydı ücretsiz, yeni makaleler 0,95 dolar (Crossref blogu, "Fee update: lowering and removing DOI registration fees in January 2027"). 17. ve 18. sayılar için önce sitede makale sayfaları açılmalı.
