@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doi_batch version="5.3.1" xmlns="http://www.crossref.org/schema/5.3.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ai="http://www.crossref.org/AccessIndicators.xsd" xsi:schemaLocation="http://www.crossref.org/schema/5.3.1 https://www.crossref.org/schemas/crossref5.3.1.xsd">
+<head><doi_batch_id>cpj-11-21-20261225093605000</doi_batch_id><timestamp>20261225093605000</timestamp>
+<depositor><depositor_name>Cyberpolitik Journal</depositor_name><email_address>cyberpolitik@gmail.com</email_address></depositor><registrant>Insan Haklari Egitimi Dernegi</registrant></head>
+<body><journal>
+<journal_metadata><full_title>Cyberpolitik Journal</full_title><issn media_type="electronic">2587-1218</issn></journal_metadata>
+<journal_issue><publication_date media_type="online"><month>07</month><day>30</day><year>2026</year></publication_date><journal_volume><volume>11</volume></journal_volume><issue>21</issue></journal_issue>
+<journal_article publication_type="full_text" language="en">
+<titles><title>THE GENDERED DIMENSIONS OF AI-DRIVEN SECURITY</title></titles>
+<contributors><person_name sequence="first" contributor_role="author"><given_name>Muskan</given_name><surname>Moazzam</surname><ORCID>https://orcid.org/0009-0000-4182-7491</ORCID></person_name><person_name sequence="additional" contributor_role="author"><given_name>Haris</given_name><surname>Bilal Malik</surname><ORCID>https://orcid.org/0000-0001-9410-6575</ORCID></person_name></contributors>
+<publication_date media_type="online"><month>07</month><day>30</day><year>2026</year></publication_date>
+<pages><first_page>2</first_page><last_page>19</last_page></pages>
+<ai:program name="AccessIndicators"><ai:license_ref>https://creativecommons.org/licenses/by-nc-sa/4.0/</ai:license_ref></ai:program>
+<doi_data><doi>10.68055/cpj.20261121.1</doi><resource>http://www.cyberpolitikjournal.org/index.php/main/article/view/275</resource></doi_data></journal_article>
+<journal_article publication_type="full_text" language="tr">
+<titles><title>DISINFORMATION AS A CYBERSECURITY THREAT: IMPACTS ON DIGITAL SECURITY AND DIPLOMACY</title><original_language_title language="tr">SİBER GÜVENLİK TEHDİDİ OLARAK DEZENFORMASYON: DİJİTAL GÜVENLİK VE DİPLOMASİ AÇISINDAN ETKİLERİ</original_language_title></titles>
+<contributors><person_name sequence="first" contributor_role="author"><given_name>Hüma Gül</given_name><surname>Çakır</surname><ORCID>https://orcid.org/0000-0003-2796-1058</ORCID></person_name></contributors>
+<publication_date media_type="online"><month>07</month><day>30</day><year>2026</year></publication_date>
+<pages><first_page>20</first_page><last_page>39</last_page></pages>
+<ai:program name="AccessIndicators"><ai:license_ref>https://creativecommons.org/licenses/by-nc-sa/4.0/</ai:license_ref></ai:program>
+<doi_data><doi>10.68055/cpj.20261121.2</doi><resource>http://www.cyberpolitikjournal.org/index.php/main/article/view/276</resource></doi_data></journal_article>
+<journal_article publication_type="full_text" language="en">
+<titles><title>LEBANON’S STRATEGIC POSITION IN THE AGE OF AI-DRIVEN DEFENSE AND CYBERSECURITY</title></titles>
+<contributors><person_name sequence="first" contributor_role="author"><given_name>Sarkis</given_name><surname>Karaguezian</surname><ORCID>https://orcid.org/0009-0008-7575-329X</ORCID></person_name></contributors>
+<publication_date media_type="online"><month>07</month><day>30</day><year>2026</year></publication_date>
+<pages><first_page>40</first_page><last_page>52</last_page></pages>
+<ai:program name="AccessIndicators"><ai:license_ref>https://creativecommons.org/licenses/by-nc-sa/4.0/</ai:license_ref></ai:program>
+<doi_data><doi>10.68055/cpj.20261121.3</doi><resource>http://www.cyberpolitikjournal.org/index.php/main/article/view/277</resource></doi_data></journal_article>
+<journal_article publication_type="full_text" language="tr">
+<titles><title>FOOD REGIME AND DIGITALIZATION: A STRUCTURAL APPROACH TO TECHNOLOGICAL ORGANIZATION</title><original_language_title language="tr">GIDA REJİMİ VE DİJİTALLEŞME: TEKNOLOJİK ÖRGÜTLENMEYE YAPISAL BİR YAKLAŞIM</original_language_title></titles>
+<contributors><person_name sequence="first" contributor_role="author"><given_name>Salim Bülent</given_name><surname>Yüksel</surname><ORCID>https://orcid.org/0009-0006-5492-1501</ORCID></person_name></contributors>
+<publication_date media_type="online"><month>07</month><day>30</day><year>2026</year></publication_date>
+<pages><first_page>53</first_page><last_page>85</last_page></pages>
+<ai:program name="AccessIndicators"><ai:license_ref>https://creativecommons.org/licenses/by-nc-sa/4.0/</ai:license_ref></ai:program>
+<doi_data><doi>10.68055/cpj.20261121.4</doi><resource>http://www.cyberpolitikjournal.org/index.php/main/article/view/278</resource></doi_data></journal_article>
+<journal_article publication_type="full_text" language="en">
+<titles><title>CYBER SECURITY IN THE AGE OF ARTIFICIAL INTELLIGENCE</title></titles>
+<contributors><person_name sequence="first" contributor_role="author"><given_name>Mehmet Emin</given_name><surname>Erendor</surname><ORCID>https://orcid.org/0000-0002-8467-0743</ORCID></person_name></contributors>
+<publication_date media_type="online"><month>07</month><day>30</day><year>2026</year></publication_date>
+<pages><first_page>87</first_page><last_page>94</last_page></pages>
+<ai:program name="AccessIndicators"><ai:license_ref>https://creativecommons.org/licenses/by-nc-sa/4.0/</ai:license_ref></ai:program>
+<doi_data><doi>10.68055/cpj.20261121.5</doi><resource>http://www.cyberpolitikjournal.org/index.php/main/article/view/279</resource></doi_data></journal_article>
+<journal_article publication_type="full_text" language="en">
+<titles><title>DIGITAL IDENTITY AND STATE OF CITIZENS' PRIVACY IN PAKISTAN</title></titles>
+<contributors><person_name sequence="first" contributor_role="author"><given_name>Fahad</given_name><surname>Nabeel</surname><ORCID>https://orcid.org/0000-0003-1446-2399</ORCID></person_name></contributors>
+<publication_date media_type="online"><month>07</month><day>30</day><year>2026</year></publication_date>
+<pages><first_page>95</first_page><last_page>99</last_page></pages>
+<ai:program name="AccessIndicators"><ai:license_ref>https://creativecommons.org/licenses/by-nc-sa/4.0/</ai:license_ref></ai:program>
+<doi_data><doi>10.68055/cpj.20261121.6</doi><resource>http://www.cyberpolitikjournal.org/index.php/main/article/view/280</resource></doi_data></journal_article>
+<journal_article publication_type="full_text" language="en">
+<titles><title>CYBER SECURITY IN THE AGE OF ARTIFICIAL INTELLIGENCE AND AUTONOMOUS WEAPONS</title></titles>
+<contributors><person_name sequence="first" contributor_role="author"><given_name>Müfide</given_name><surname>Onur</surname><ORCID>https://orcid.org/0009-0004-4444-0443</ORCID></person_name></contributors>
+<publication_date media_type="online"><month>07</month><day>30</day><year>2026</year></publication_date>
+<pages><first_page>112</first_page><last_page>116</last_page></pages>
+<ai:program name="AccessIndicators"><ai:license_ref>https://creativecommons.org/licenses/by-nc-sa/4.0/</ai:license_ref></ai:program>
+<doi_data><doi>10.68055/cpj.20261121.7</doi><resource>http://www.cyberpolitikjournal.org/index.php/main/article/view/282</resource></doi_data></journal_article>
+<journal_article publication_type="full_text" language="en">
+<titles><title>THE ETHICS OF INFORMATION</title></titles>
+<contributors><person_name sequence="first" contributor_role="author"><given_name>Saliha Nur</given_name><surname>Köşger</surname><ORCID>https://orcid.org/0009-0003-4836-1032</ORCID></person_name></contributors>
+<publication_date media_type="online"><month>07</month><day>30</day><year>2026</year></publication_date>
+<pages><first_page>117</first_page><last_page>125</last_page></pages>
+<ai:program name="AccessIndicators"><ai:license_ref>https://creativecommons.org/licenses/by-nc-sa/4.0/</ai:license_ref></ai:program>
+<doi_data><doi>10.68055/cpj.20261121.8</doi><resource>http://www.cyberpolitikjournal.org/index.php/main/article/view/283</resource></doi_data></journal_article>
+<journal_article publication_type="full_text" language="tr">
+<titles><title>GELENEKSEL İSTİHBARATIN SINIRINDA SİBER OPERASYONLAR: MOSSAD’IN HİZBULLAH’A YÖNELİK ÇAĞRI CİHAZI SALDIRISI</title></titles>
+<contributors><person_name sequence="first" contributor_role="author"><given_name>Necati</given_name><surname>Yıldız</surname><ORCID>https://orcid.org/0009-0005-6023-396X</ORCID></person_name></contributors>
+<publication_date media_type="online"><month>07</month><day>30</day><year>2026</year></publication_date>
+<pages><first_page>100</first_page><last_page>110</last_page></pages>
+<ai:program name="AccessIndicators"><ai:license_ref>https://creativecommons.org/licenses/by-nc-sa/4.0/</ai:license_ref></ai:program>
+<doi_data><doi>10.68055/cpj.20261121.9</doi><resource>http://www.cyberpolitikjournal.org/index.php/main/article/view/281</resource></doi_data></journal_article>
+</journal></body></doi_batch>

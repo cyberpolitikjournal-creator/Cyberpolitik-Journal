@@ -1,0 +1,168 @@
+{
+ "cilt": "11",
+ "sayi": "21",
+ "tarih": "2026-07-30",
+ "eposta": "cyberpolitik@gmail.com",
+ "makaleler": [
+  {
+   "sira": 1,
+   "dil": "en",
+   "baslik": "THE GENDERED DIMENSIONS OF AI-DRIVEN SECURITY",
+   "yazarlar": [
+    [
+     "Muskan",
+     "Moazzam",
+     "0009-0000-4182-7491"
+    ],
+    [
+     "Haris",
+     "Bilal Malik",
+     "0000-0001-9410-6575"
+    ]
+   ],
+   "sayfa": [
+    "2",
+    "19"
+   ],
+   "url": "http://www.cyberpolitikjournal.org/index.php/main/article/view/275"
+  },
+  {
+   "sira": 2,
+   "dil": "tr",
+   "baslik": "DISINFORMATION AS A CYBERSECURITY THREAT: IMPACTS ON DIGITAL SECURITY AND DIPLOMACY",
+   "ozgun": "SİBER GÜVENLİK TEHDİDİ OLARAK DEZENFORMASYON: DİJİTAL GÜVENLİK VE DİPLOMASİ AÇISINDAN ETKİLERİ",
+   "yazarlar": [
+    [
+     "Hüma Gül",
+     "Çakır",
+     "0000-0003-2796-1058"
+    ]
+   ],
+   "sayfa": [
+    "20",
+    "39"
+   ],
+   "url": "http://www.cyberpolitikjournal.org/index.php/main/article/view/276"
+  },
+  {
+   "sira": 3,
+   "dil": "en",
+   "baslik": "LEBANON’S STRATEGIC POSITION IN THE AGE OF AI-DRIVEN DEFENSE AND CYBERSECURITY",
+   "yazarlar": [
+    [
+     "Sarkis",
+     "Karaguezian",
+     "0009-0008-7575-329X"
+    ]
+   ],
+   "sayfa": [
+    "40",
+    "52"
+   ],
+   "url": "http://www.cyberpolitikjournal.org/index.php/main/article/view/277"
+  },
+  {
+   "sira": 4,
+   "dil": "tr",
+   "baslik": "FOOD REGIME AND DIGITALIZATION: A STRUCTURAL APPROACH TO TECHNOLOGICAL ORGANIZATION",
+   "ozgun": "GIDA REJİMİ VE DİJİTALLEŞME: TEKNOLOJİK ÖRGÜTLENMEYE YAPISAL BİR YAKLAŞIM",
+   "yazarlar": [
+    [
+     "Salim Bülent",
+     "Yüksel",
+     "0009-0006-5492-1501"
+    ]
+   ],
+   "sayfa": [
+    "53",
+    "85"
+   ],
+   "url": "http://www.cyberpolitikjournal.org/index.php/main/article/view/278"
+  },
+  {
+   "sira": 5,
+   "dil": "en",
+   "baslik": "CYBER SECURITY IN THE AGE OF ARTIFICIAL INTELLIGENCE",
+   "yazarlar": [
+    [
+     "Mehmet Emin",
+     "Erendor",
+     "0000-0002-8467-0743"
+    ]
+   ],
+   "sayfa": [
+    "87",
+    "94"
+   ],
+   "url": "http://www.cyberpolitikjournal.org/index.php/main/article/view/279"
+  },
+  {
+   "sira": 6,
+   "dil": "en",
+   "baslik": "DIGITAL IDENTITY AND STATE OF CITIZENS' PRIVACY IN PAKISTAN",
+   "yazarlar": [
+    [
+     "Fahad",
+     "Nabeel",
+     "0000-0003-1446-2399"
+    ]
+   ],
+   "sayfa": [
+    "95",
+    "99"
+   ],
+   "url": "http://www.cyberpolitikjournal.org/index.php/main/article/view/280"
+  },
+  {
+   "sira": 7,
+   "dil": "en",
+   "baslik": "CYBER SECURITY IN THE AGE OF ARTIFICIAL INTELLIGENCE AND AUTONOMOUS WEAPONS",
+   "yazarlar": [
+    [
+     "Müfide",
+     "Onur",
+     "0009-0004-4444-0443"
+    ]
+   ],
+   "sayfa": [
+    "112",
+    "116"
+   ],
+   "url": "http://www.cyberpolitikjournal.org/index.php/main/article/view/282"
+  },
+  {
+   "sira": 8,
+   "dil": "en",
+   "baslik": "THE ETHICS OF INFORMATION",
+   "yazarlar": [
+    [
+     "Saliha Nur",
+     "Köşger",
+     "0009-0003-4836-1032"
+    ]
+   ],
+   "sayfa": [
+    "117",
+    "125"
+   ],
+   "url": "http://www.cyberpolitikjournal.org/index.php/main/article/view/283"
+  },
+  {
+   "sira": 9,
+   "dil": "tr",
+   "baslik": "GELENEKSEL İSTİHBARATIN SINIRINDA SİBER OPERASYONLAR: MOSSAD’IN HİZBULLAH’A YÖNELİK ÇAĞRI CİHAZI SALDIRISI",
+   "yazarlar": [
+    [
+     "Necati",
+     "Yıldız",
+     "0009-0005-6023-396X"
+    ]
+   ],
+   "sayfa": [
+    "100",
+    "110"
+   ],
+   "url": "http://www.cyberpolitikjournal.org/index.php/main/article/view/281"
+  }
+ ]
+}
