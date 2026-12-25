@@ -26,6 +26,7 @@ Bu depo Cyberpolitik Journal'ın editoryal çalışma alanıdır. Bu depoda çal
 | `templates/` | Makale şablonu, kapak şablonu, e-posta şablonları |
 | `design/` | Kapaklar ve görsel kimlik |
 | `research/` | Editörlerin kendi araştırma çalışmaları (ör. Space Integration Theory) |
+| `tools/dosya-merkezi/` | Editörün claude.ai'deki dosya sayfasının kaynağı |
 | `reference/` | Yazım kuralları, stil kılavuzu, etik ilkeler |
 
 ## Çalışma kuralları
@@ -34,6 +35,7 @@ Bu depo Cyberpolitik Journal'ın editoryal çalışma alanıdır. Bu depoda çal
 - Yazar ve hakem kişisel bilgileri yalnızca bu (gizli) depoda tutulur; dış servislere gönderilmez.
 - Kör hakemlik için hakeme giden dosyalardan yazar adı, kurumu ve dosya metaverisi çıkarılır.
 - Orijinal dosyalar değiştirilmez; düzenlenmiş sürüm aynı klasöre yeni adla kaydedilir.
+- Editörün kullanacağı yeni ya da güncellenmiş dosyalar dosya merkezine de eklenir (`tools/dosya-merkezi/README.md`).
 
 ## Yazım ve kaynakça
 - Kaynakça stili: APA 7 (editör kararı, Aralık 2026; 21. sayıdaki "Notes for Authors" APA 6 diyordu)

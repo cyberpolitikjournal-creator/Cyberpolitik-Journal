@@ -1,0 +1,26 @@
+{
+ "gruplar": [
+  {"id":"yeni","baslik":"Yeni dosyalar","ust":"","aciklama":"En son hazırlanan ya da güncellenenler, yeniden eskiye."},
+  {"id":"dergi-sablonlari","baslik":"Dergi şablonları","ust":"Cyberpolitik Journal","aciklama":"Yazarların ve editörlerin kullanacağı makale şablonları."},
+  {"id":"sayi-22","baslik":"22. sayı","ust":"Cyberpolitik Journal","aciklama":"Hazırlanan sayı: Cilt 11, Sayı 22, Kış 2026."},
+  {"id":"eski-sayilar","baslik":"Eski sayılar","ust":"Cyberpolitik Journal","aciklama":"Yayımlanan sayılar, derginin sitesinde açılır."},
+  {"id":"konferans-2026","baslik":"Konferans 2026","ust":"Bosphorus Konferansı","aciklama":"10. Bosphorus Konferansı, 26–27 Mayıs 2026. Program ve kitapçık sonraki yıllar için şablon olarak da kullanılabilir."},
+  {"id":"teori","baslik":"Space Integration Theory","ust":"Araştırma","aciklama":"Teoriyle ilgili çalışma sayfalarınız."}
+ ],
+ "dosyalar": [
+  {"id":"makale-sablonu","grup":"dergi-sablonlari","baslik":"Makale şablonu","aciklama":"Yazarların kullanacağı asıl şablon","depo":"journal","docx":"templates/CPJ_Article_Template_2026.docx"},
+  {"id":"anonim-sablon","grup":"dergi-sablonlari","baslik":"Anonim hakem şablonu","aciklama":"Hakeme giden, yazar bilgisi içermeyen sürüm","depo":"journal","docx":"templates/CPJ_Article_Template_2026_Anonymous.docx"},
+  {"id":"sit-makalesi","grup":"sayi-22","baslik":"Space Integration Theory makalesi","aciklama":"Nezir Akyeşilmen, s. 128–174, dizilmiş hâli","depo":"journal","docx":"manuscripts/04-production/2026-akyesilmen/Akyesilmen_Space_Integration_Theory_CPJ.docx","pdf":"manuscripts/04-production/2026-akyesilmen/Akyesilmen_Space_Integration_Theory_CPJ.pdf"},
+  {"id":"kapak-22","grup":"sayi-22","baslik":"Kapak ve ön sayfalar","aciklama":"Kapak, künye ve içindekiler","depo":"journal","pdf":"design/covers/vol11-no22-final/Cyberpolitik-Vol11-No22-cover-and-front-matter.pdf"},
+  {"id":"program-2026","grup":"konferans-2026","baslik":"Konferans programı","aciklama":"İki günlük akış, 34 sunum","depo":"conference","docx":"2026/Conference_Programme_2026.docx"},
+  {"id":"kitapcik-2026","grup":"konferans-2026","baslik":"Bildiri kitapçığı","aciklama":"Özetler, tam metin ve katılımcı listesi","depo":"conference","docx":"2026/Proceedings_Booklet_2026.docx"},
+  {"id":"reconstruction","grup":"konferans-2026","baslik":"Reconstruction of Politics in the Digital Realm","aciklama":"Nezir Akyeşilmen, konferans bildirisinin tam metni","depo":"conference","docx":"2026/Akyesilmen_Reconstruction_of_Politics_2026.docx"},
+  {"id":"dil-duzeltmeleri","grup":"konferans-2026","baslik":"Dil düzeltmeleri","aciklama":"Özetlerde yapılan ve önerilen düzeltmelerin listesi","depo":"conference","docx":"2026/Language_Corrections_2026.docx"}
+ ],
+ "baglantilar": [
+  {"grup":"teori","baslik":"Kavramlar sözlüğü","aciklama":"Belge","url":"https://claude.ai/artifact/WYV2VL5pGZYZK5DgYYgGCM"},
+  {"grup":"teori","baslik":"Bir sayfalık özet","aciklama":"Belge","url":"https://claude.ai/artifact/1TUqcyq7dNofBiD1SgosAY"},
+  {"grup":"teori","baslik":"İnfografik","aciklama":"Tasarım","url":"https://claude.ai/artifact/AExr92gDHfFvwapVzVwxK4"},
+  {"grup":"sayi-22","baslik":"Kapak tasarım tuvali","aciklama":"Kapağın düzenlenebilir tasarımı","url":"https://claude.ai/artifact/JdoGJvHPeA3j41nQXTEJMj"}
+ ]
+}

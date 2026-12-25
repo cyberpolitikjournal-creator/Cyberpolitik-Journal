@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>Cyberpolitik dosya merkezi</title>
+<meta name="claude:search" content="Cyberpolitik Journal ve Bosphorus Konferansı dosyalarının toplandığı dosya merkezi. Soldaki menüden dergi şablonları, 22. sayı, eski sayılar ve konferans belgeleri açılır; dosyalar sayfada okunur, Word ve PDF olarak indirilir. Lacivert menülü, dosya gezgini benzeri bir sayfa.">
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500&family=Lato:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1b27);--ink:light-dark(#142e45,#e8f0f3);--dim:light-dark(#526575,#9db1bd);--line:light-dark(#c9d4da,#2b4154);--tint:light-dark(#edf4f5,#182a3a);--teal:light-dark(#087f83,#4cc5c1);--on:light-dark(#fff,#0f1b27)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lato,Arial,sans-serif;display:grid;grid-template-columns:clamp(212px,24vw,290px) minmax(0,1fr);overflow:hidden}
+button,input,a{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid #2fb5b0;outline-offset:2px}
+aside{background:#142e45;color:#fff;overflow-y:auto;padding:22px 12px}
+aside header{font:500 25px/1.1 "EB Garamond",Georgia,serif;padding:0 10px 14px}
+aside h2{font-size:13px;font-weight:700;color:#7fd3d0;margin:18px 10px 4px}
+aside button{display:flex;width:100%;min-height:44px;align-items:center;gap:8px;text-align:left;border:0;background:none;border-radius:6px;padding:6px 10px}
+aside button span:first-child{flex:1}aside button small{font-size:13px;color:#b9cbd6}
+aside button:hover{background:#21425f}aside button[aria-current]{background:#fff;color:#142e45;font-weight:700}aside button[aria-current] small{color:#526575}
+aside input{width:calc(100% - 20px);margin:0 10px 6px;height:44px;border-radius:6px;border:1px solid #5b7a92;background:#0d2234;color:#fff;padding:0 12px}aside input::placeholder{color:#b9cbd6}
+main{overflow-y:auto;padding:26px clamp(16px,3vw,44px) 60px}
+h1{font:500 clamp(30px,4vw,42px)/1.08 "EB Garamond",Georgia,serif;margin:0}main>p{margin:6px 0 20px;color:var(--dim);max-width:65ch}
+ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+li{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:18px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+li.n{grid-template-columns:74px minmax(0,1fr) auto}li img{width:74px;display:block;border:1px solid var(--line);background:#fff}
+li h3{margin:0;font-size:17px;line-height:1.3}li p{margin:2px 0 0;font-size:14px;color:var(--dim)}
+.no{font:500 38px/1 "EB Garamond",Georgia,serif;color:var(--teal);text-align:center}
+.t{border:0;background:none;padding:0;text-align:left;font-weight:700}.t:hover{text-decoration:underline}
+.b{display:flex;gap:8px;flex-wrap:wrap}.b>*{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border-radius:6px;border:1px solid var(--teal);background:none;color:var(--teal);font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}.b>.p{background:var(--teal);color:var(--on)}
+#v{display:none}#v .bar{position:sticky;top:-26px;z-index:2;background:var(--bg);display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);margin-top:-12px}
+#v h1{font-size:24px;flex:1 1 220px}#pg{max-width:880px;margin:18px auto 0}#pg div{background:#fff;border:1px solid var(--line);margin-bottom:14px}#pg canvas{display:block;width:100%}
+.view main>:not(#v):not(#st){display:none}.view #v{display:block}
+#st{position:fixed;right:18px;bottom:18px;background:#142e45;color:#fff;border:1px solid #5b7a92;border-radius:6px;padding:10px 16px;font-size:15px}#st:empty{display:none}
+@media(max-width:900px){li,li.n{grid-template-columns:58px minmax(0,1fr)}li img{width:58px}.b{grid-column:2}}
+@media(max-width:560px){body{display:block;overflow:auto;height:auto}aside{padding:16px 6px 10px}main{overflow:visible}#v .bar{top:0}aside h2{margin-top:10px}}
+</style></head><body>
+<aside><header>Cyberpolitik dosya merkezi</header><input id="ara" type="search" placeholder="Dosya ara" aria-label="Dosya ara"><nav id="nav" aria-label="Dosya grupları"></nav></aside>
+<main id="m"><h1 id="h"></h1><p id="d"></p><ul id="l"></ul>
+<section id="v"><div class="bar"><div class="b"><button id="geri">Geri</button></div><h1 id="vh"></h1><div class="b" id="vb"></div></div><div id="pg"></div></section><div id="st" role="status"></div></main>
+<script src="pdf.min.js"></script>
+<script>{
+const V=/*VERI*/;
+const $=i=>document.getElementById(i),e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const low=s=>s.toLocaleLowerCase('tr');let grup='yeni',dl=null,job=0,tm;
+const F=V.dosyalar,G=V.gruplar,gun=t=>new Date(t).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
+const sirali=[...F].sort((a,b)=>b.tarih.localeCompare(a.tarih));
+const say=(t,ms)=>{clearTimeout(tm);$('st').textContent=t;if(ms)tm=setTimeout(()=>$('st').textContent='',ms)};
+const ind=f=>dl?(f.word?`<button data-i="${f.id}" data-x="docx">Word indir</button>`:'')+`<button data-i="${f.id}" data-x="pdf">PDF indir</button>`:'';
+const satir=f=>`<li><img src="f/${f.id}.jpg" alt="" loading="lazy"><div><h3><button class="t" data-o="${f.id}">${e(f.baslik)}</button></h3><p>${e(f.aciklama)}</p><p>${f.sayfa} sayfa, ${gun(f.tarih)}</p></div><div class="b"><button class="p" data-o="${f.id}">Aç</button>${ind(f)}</div></li>`;
+const bag=b=>`<li class="n"><div class="no" aria-hidden="true">↗</div><div><h3>${e(b.baslik)}</h3><p>${e(b.aciklama)}</p></div><div class="b"><a class="p" href="${e(b.url)}">Aç</a></div></li>`;
+const ad=s=>`Cilt ${s.cilt}, Sayı ${s.no}`;
+const sayi=s=>`<li class="n"><div class="no" ${s.no.length>2?'style="font-size:28px"':''}>${e(s.no)}</div><div><h3>${e(ad(s))}</h3><p>${e([s.donem,s.yil].filter(Boolean).join(' '))}${s.konu?', '+e(s.konu):''}</p></div><div class="b"><a class="p" href="${e(s.url)}">Sayıyı aç</a>${s.pdf?`<a href="${e(s.pdf)}">Tüm sayı PDF</a>`:''}</div></li>`;
+const adet=g=>g==='yeni'?'':g==='eski-sayilar'?V.sayilar.length:[...F,...V.baglantilar].filter(x=>x.grup===g).length;
+function menu(){let u='';$('nav').innerHTML=G.map(g=>(g.ust!==u&&(u=g.ust)?`<h2>${e(u)}</h2>`:'')+`<button data-g="${g.id}" ${g.id===grup&&!$('ara').value?'aria-current="page"':''}><span>${e(g.baslik)}</span><small>${adet(g.id)}</small></button>`).join('')}
+function liste(){const q=low($('ara').value.trim()),g=G.find(x=>x.id===grup);let h;
+ if(q){const v=(...a)=>low(a.join(' ')).includes(q);h=[...sirali.filter(f=>v(f.baslik,f.aciklama,f.ad)).map(satir),...V.baglantilar.filter(b=>v(b.baslik,b.aciklama)).map(bag),...V.sayilar.filter(s=>v(ad(s),s.donem,s.yil,s.konu)).map(sayi)];$('h').textContent='Arama sonuçları';$('d').textContent=h.length?h.length+' sonuç':'Bu aramaya uyan dosya yok. Başka bir sözcük deneyin.'}
+ else{h=grup==='yeni'?sirali.map(satir):grup==='eski-sayilar'?V.sayilar.map(sayi):[...F.filter(f=>f.grup===grup).map(satir),...V.baglantilar.filter(b=>b.grup===grup).map(bag)];$('h').textContent=g.baslik;$('d').textContent=g.aciklama}
+ $('l').innerHTML=h.join('');menu()}
+async function al(yol){const r=await fetch(yol);if(!r.ok)throw 0;const top=+r.headers.get('content-length')||0,k=r.body.getReader(),p=[];let n=0;for(;;){const{done,value}=await k.read();if(done)break;p.push(value);n+=value.length;say('Yükleniyor: '+(n/1e6).toFixed(1)+(top>n?' / '+(top/1e6).toFixed(1):'')+' MB')}say('');return new Blob(p)}
+async function ac(f){const me=++job;document.body.classList.add('view');$('vh').textContent=f.baslik;$('vb').innerHTML=ind(f);$('pg').innerHTML='';$('m').scrollTop=0;scrollTo(0,0);
+ try{pdfjsLib.GlobalWorkerOptions.workerSrc='pdf.worker.min.js';const b=await al(`f/${f.id}.pdf`);if(me!==job)return;const d=await pdfjsLib.getDocument({data:await b.arrayBuffer()}).promise;if(me!==job)return;
+  const p1=(await d.getPage(1)).getViewport({scale:1});
+  const io=new IntersectionObserver(a=>a.forEach(async x=>{if(!x.isIntersecting)return;io.unobserve(x.target);const c=document.createElement('canvas'),p=await d.getPage(+x.target.dataset.p),w=x.target.clientWidth*Math.min(2,devicePixelRatio||1),vp=p.getViewport({scale:w/p.getViewport({scale:1}).width});if(me!==job)return;c.width=vp.width;c.height=vp.height;x.target.append(c);x.target.style.aspectRatio='auto';await p.render({canvasContext:c.getContext('2d'),viewport:vp}).promise}),{rootMargin:'900px'});
+  for(let i=1;i<=d.numPages;i++){const x=document.createElement('div');x.dataset.p=i;x.style.aspectRatio=p1.width+'/'+p1.height;x.setAttribute('role','img');x.setAttribute('aria-label',`Sayfa ${i} / ${d.numPages}`);$('pg').append(x);io.observe(x)}
+ }catch(z){if(me===job)say('Önizleme açılamadı. Sayfayı yenileyip yeniden deneyin.')}}
+function yol(){const h=location.hash.slice(1),f=F.find(x=>'f-'+x.id===h);if(f)return ac(f);job++;say('');document.body.classList.remove('view');if(G.some(g=>g.id===h))grup=h;liste()}
+const git=h=>{if(location.hash.slice(1)===h)yol();else location.hash=h};
+document.addEventListener('click',async x=>{const b=x.target.closest('button');if(!b)return;const s=b.dataset;if(s.g){$('ara').value='';git(s.g);$('m').scrollTop=0}else if(s.o)git('f-'+s.o);else if(b.id==='geri')git(grup);else if(s.x){const f=F.find(y=>y.id===s.i);try{const d=await al(`f/${f.id}.${s.x}`);await dl.save({filename:f.ad+'.'+s.x,data:d});say('İndirildi: '+f.ad+'.'+s.x,4000)}catch(z){say('İndirme tamamlanmadı.',4000)}}});
+$('ara').addEventListener('input',()=>{job++;document.body.classList.remove('view');liste()});addEventListener('hashchange',yol);liste();yol();
+window.claude?.use?.('downloads').then(d=>{if(d){dl=d;const f=F.find(x=>'f-'+x.id===location.hash.slice(1));f?$('vb').innerHTML=ind(f):liste()}}).catch(()=>{});
+}</script></body></html>
