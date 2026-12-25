@@ -10,6 +10,7 @@
  "dosyalar": [
   {"id":"makale-sablonu","grup":"dergi-sablonlari","baslik":"Makale şablonu","aciklama":"Yazarların kullanacağı asıl şablon","depo":"journal","docx":"templates/CPJ_Article_Template_2026.docx"},
   {"id":"anonim-sablon","grup":"dergi-sablonlari","baslik":"Anonim hakem şablonu","aciklama":"Hakeme giden, yazar bilgisi içermeyen sürüm","depo":"journal","docx":"templates/CPJ_Article_Template_2026_Anonymous.docx"},
+  {"id":"sayi-22-taslak","grup":"sayi-22","baslik":"22. sayı: kapak, iç sayfalar ve ilk makale","aciklama":"Tek dosyada birleştirilmiş taslak","depo":"journal","pdf":"issues/vol11-no22/CPJ_11-22_Kapak_ve_Space_Integration_Theory.pdf"},
   {"id":"sit-makalesi","grup":"sayi-22","baslik":"Space Integration Theory makalesi","aciklama":"Nezir Akyeşilmen, s. 128–175, dizilmiş hâli","depo":"journal","docx":"manuscripts/04-production/2026-akyesilmen/Akyesilmen_Space_Integration_Theory_CPJ.docx","pdf":"manuscripts/04-production/2026-akyesilmen/Akyesilmen_Space_Integration_Theory_CPJ.pdf"},
   {"id":"kapak-22","grup":"sayi-22","baslik":"Kapak ve ön sayfalar","aciklama":"Kapak, künye ve içindekiler","depo":"journal","pdf":"design/covers/vol11-no22-final/Cyberpolitik-Vol11-No22-cover-and-front-matter.pdf"},
   {"id":"program-2026","grup":"konferans-2026","baslik":"Konferans programı","aciklama":"İki günlük akış, 34 sunum","depo":"conference","docx":"2026/Conference_Programme_2026.docx"},
