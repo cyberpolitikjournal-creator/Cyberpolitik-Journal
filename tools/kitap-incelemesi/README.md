@@ -12,3 +12,4 @@ python3 tools/kitap-incelemesi/uret.py <inceleme klasörü> [--kapak <kapak.jpg>
 - **Sayıyı yeniden birleştirmek:** `tools/sayi_birlestir.py`. İçindekiler `design/covers/vol11-no22-final/issue22-front.html` dosyasındadır.
 - **Word şablonu:** `templates/CPJ_Book_Review_Template_2026.docx`, kaynağı `sablon/` klasöründe.
 - Gerekenler: pandoc, LibreOffice, poppler, Lato ve EB Garamond yazı tipleri.
+- **Yorum yazısı:** aynı araçla dizilir; `bilgi.json` içinde `"tur": "yorum"`, `baslik`, `atif_baslik`, `ozet` ve `anahtar` bulunur.

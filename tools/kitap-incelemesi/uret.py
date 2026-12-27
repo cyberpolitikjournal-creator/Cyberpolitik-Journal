@@ -1,6 +1,8 @@
 """Kitap incelemesini dergi düzeninde dizer: bilgi.json + metin.md -> Word ve PDF.
 Kullanım: python3 uret.py <inceleme klasörü> [--kapak kapak.jpg] [--cikti <klasör>]
 
+Yorum: bilgi.json içinde "tur": "yorum" ise kitap alanı yerine baslik, atif_baslik, ozet ve anahtar okunur;
+ilk sayfa araştırma makalesi gibi (özet kutusuyla), etiketi COMMENTARY / YORUM olarak dizilir.
 Kapak: --kapak verilirse görsel, kitap bilgilerinin soluna konur; verilmezse kapaksız dizilir.
 Sayfa: bilgi.json içindeki "ilk_sayfa" boşsa (null) sayfa yerleri [ ] olarak kalır.
 Biçimler ve üst/alt bilgiler dizilmiş makaleden (TEMEL) alınır, böylece makalelerle aynı görünür."""
@@ -17,6 +19,7 @@ ETIKET = {
     'tr': dict(tur='KİTAP İNCELEMESİ', inc='İNCELEYEN', atif='ATIF', lis='LİSANS', lang='tr-TR',
                kalip=('[', ' adlı kitabın incelemesi, {}]')),
 }
+YORUM = {'en': ('COMMENTARY', 'ABSTRACT', 'KEYWORDS'), 'tr': ('YORUM', 'ÖZ', 'ANAHTAR KELİMELER')}
 KAPAK_EN = 3.3  # cm; yükseklik görselin oranından hesaplanır
 EMU = 360000
 
@@ -113,12 +116,25 @@ def kitap_kutusu(z, b, kapak):
             f'<w:tblGrid>{"".join(f"<w:gridCol w:w={chr(34)}{s}{chr(34)}/>" for s in sutun)}</w:tblGrid><w:tr><w:trPr><w:cantSplit/></w:trPr>{hucreler}</w:tr></w:tbl>')
 
 
+def ozet_kutusu(b):
+    """Makaledeki özet ve anahtar kelime kutusu."""
+    kutu = '<w:pBdr>' + ''.join(f'<w:{x} w:val="single" w:color="EDF4F5" w:sz="6" w:space="8"/>' for x in ('top', 'left', 'bottom', 'right')) + '</w:pBdr><w:shd w:fill="EDF4F5" w:color="auto" w:val="clear"/>'
+    gir = '<w:ind w:left="170" w:right="170"/>'
+    _, oz, an = YORUM[b['dil']]
+    return (p('CPJAbstract', r(oz, KUCUK), kutu + '<w:spacing w:after="60"/>' + gir) + p('CPJAbstract', r(b['ozet']), kutu + gir)
+            + p('CPJAbstract', r(an, KUCUK.replace('"40"', '"30"').replace('"16"', '"15"')), kutu + '<w:spacing w:after="20"/>' + gir)
+            + p('CPJAbstract', r('; '.join(b['anahtar']), '<w:i/><w:iCs/><w:sz w:val="21"/><w:szCs w:val="21"/>'), kutu + '<w:spacing w:after="0"/>' + gir + '<w:jc w:val="left"/>')
+            + '<w:p><w:pPr><w:spacing w:after="0" w:line="200" w:lineRule="exact"/></w:pPr></w:p>')
+
+
 def govde(z, b, e, kapak, yol, sayfa):
-    k = b['kitap']
-    o = p('CPJArticleType', r(e['tur']))
+    yorum = b.get('tur') == 'yorum'
+    k = b if yorum else b['kitap']
+    o = p('CPJArticleType', r(YORUM[b['dil']][0] if yorum else e['tur']))
     o += p('Title', '<w:r>' + '<w:br/>'.join(f'<w:t xml:space="preserve">{escape(x)}</w:t>' for x in k['baslik']) + '</w:r>')
-    o += kitap_kutusu(z, b, kapak)
-    o += p('CPJAuthor', r(e['inc'], KUCUK), '<w:spacing w:before="240" w:after="60"/>')
+    if not yorum:
+        o += kitap_kutusu(z, b, kapak)
+        o += p('CPJAuthor', r(e['inc'], KUCUK), '<w:spacing w:before="240" w:after="60"/>')
     for i, y in enumerate(b['inceleyenler']):
         o += p('CPJAuthor', r(y['ad']), '<w:spacing w:before="140" w:after="40"/>' if i else '')
         if y.get('orcid'):
@@ -130,8 +146,12 @@ def govde(z, b, e, kapak, yol, sayfa):
     adlar = [y['atif'] for y in b['inceleyenler']]
     kim = adlar[0] if len(adlar) == 1 else ', '.join(adlar[:-1]) + (' & ' if len(adlar) == 2 else ', & ') + adlar[-1]
     it, doi = LATO + '<w:i/><w:iCs/>', 'https://doi.org/' + b['doi']
-    o += p('CPJMeta', r(e['atif'] + '  ', kalin('<w:spacing w:val="20"/>')) + r(f'{kim} (2026). {e["kalip"][0]}', LATO) + r(k['atif_baslik'], it)
-           + r(e['kalip'][1].format(k['atif_yazar']) + '. ', LATO) + r('Cyberpolitik Journal', it) + r(', ', LATO) + r('11', it) + r(f'(22), {sayfa}. ', LATO) + z.link(doi))
+    if yorum:
+        o += ozet_kutusu(b)
+        eser = r(f'{kim} (2026). {b["atif_baslik"]}' + ('' if b['atif_baslik'][-1] in '?!' else '.') + ' ', LATO)
+    else:
+        eser = r(f'{kim} (2026). {e["kalip"][0]}', LATO) + r(k['atif_baslik'], it) + r(e['kalip'][1].format(k['atif_yazar']) + '. ', LATO)
+    o += p('CPJMeta', r(e['atif'] + '  ', kalin('<w:spacing w:val="20"/>')) + eser + r('Cyberpolitik Journal', it) + r(', ', LATO) + r('11', it) + r(f'(22), {sayfa}. ', LATO) + z.link(doi))
     o += p('CPJMeta', r('DOI  ', kalin('')) + z.link(doi) + r('      ') + r(e['lis'] + '  ', kalin('')) + z.link('https://creativecommons.org/licenses/by-nc-sa/4.0/', 'CC BY-NC-SA 4.0'),
            '<w:pBdr><w:bottom w:val="single" w:color="C9D4DA" w:sz="2" w:space="8"/></w:pBdr>')
     ast = json.loads(subprocess.run(['pandoc', yol, '-f', 'markdown+autolink_bare_uris', '-t', 'json'], check=True, capture_output=True, text=True).stdout)
@@ -167,7 +187,8 @@ def uret(klasor, kapak=None, cikti=None):
         g = govde(z, b, e, kapak, f'{klasor}/{b["metin"]}', sayfa)
         gi = zipfile.ZipFile(TEMEL)
         go = zipfile.ZipFile(hedef, 'w', zipfile.ZIP_DEFLATED)
-        baslik = ' '.join(b['kitap']['baslik'])
+        yorum = b.get('tur') == 'yorum'
+        baslik = ' '.join((b if yorum else b['kitap'])['baslik'])
         for i in gi.infolist():
             d = gi.read(i)
             n = i.filename
@@ -194,7 +215,7 @@ def uret(klasor, kapak=None, cikti=None):
                 d = s.replace('</w:rPr></w:rPrDefault>', f'<w:lang w:val="{e["lang"]}"/></w:rPr></w:rPrDefault>').encode()
             elif n == 'docProps/core.xml':
                 kim = ', '.join(y['ad'] for y in b['inceleyenler'])
-                s = re.sub(r'(<dc:title>).*?(</dc:title>)', lambda m: m[1] + escape(f'{e["tur"].title() if b["dil"] == "en" else "Kitap İncelemesi"}: {baslik}') + m[2], s, flags=re.S)
+                s = re.sub(r'(<dc:title>).*?(</dc:title>)', lambda m: m[1] + escape(baslik if yorum else f'{e["tur"].title() if b["dil"] == "en" else "Kitap İncelemesi"}: {baslik}') + m[2], s, flags=re.S)
                 s = re.sub(r'(<dc:creator>).*?(</dc:creator>)', lambda m: m[1] + escape(kim) + m[2], s, flags=re.S)
                 s = re.sub(r'<(dc:description|cp:keywords|dc:subject)>.*?</\1>', '', s, flags=re.S)
                 d = s.encode()
