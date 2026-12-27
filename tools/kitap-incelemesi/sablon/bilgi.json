@@ -1,0 +1,19 @@
+{
+ "dil": "en",
+ "kitap": {
+  "baslik": ["Title of the Book:", "Subtitle of the Book"],
+  "atif_baslik": "Title of the book: Subtitle of the book",
+  "atif_yazar": "A. Author",
+  "bilgi": ["By **Name Surname** (for edited books: Edited by **Name Surname**)", "Publisher, Place, Year", "000 pages", "ISBN 000-0-000-00000-0"],
+  "doi": ""
+ },
+ "inceleyenler": [
+  {"ad": "Name Surname", "atif": "Surname, N.", "orcid": "0000-0000-0000-0000", "eposta": "name@university.edu",
+   "kurum": "Department, University, City, Country"}
+ ],
+ "ust_bilgi": "Surname | Review: Short Title of the Book",
+ "doi": "10.68055/cpj.YYYYVVNN.N",
+ "ilk_sayfa": null,
+ "metin": "metin.md",
+ "cikti": "CPJ_Book_Review_Template_2026"
+}
