@@ -131,7 +131,7 @@ def govde(z, b, e, kapak, yol, sayfa):
     yorum = b.get('tur') == 'yorum'
     k = b if yorum else b['kitap']
     o = p('CPJArticleType', r(YORUM[b['dil']][0] if yorum else e['tur']))
-    o += p('Title', '<w:r>' + '<w:br/>'.join(f'<w:t xml:space="preserve">{escape(x)}</w:t>' for x in k['baslik']) + '</w:r>')
+    o += p('Title', r(' '.join(k['baslik'])))  # elle satır bölünmez; başlık satırı doldurur
     if not yorum:
         o += kitap_kutusu(z, b, kapak)
         o += p('CPJAuthor', r(e['inc'], KUCUK), '<w:spacing w:before="240" w:after="60"/>')

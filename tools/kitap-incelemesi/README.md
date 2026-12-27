@@ -7,6 +7,7 @@ python3 tools/kitap-incelemesi/uret.py <inceleme klasörü> [--kapak <kapak.jpg>
 ```
 
 - **Sıra:** kitabın adı, kitap bilgileri, inceleyen(ler), metin. İki ya da daha çok inceleyen `inceleyenler` listesine eklenir.
+- **Başlık:** elle satıra bölünmez; satır dolunca kendiliğinden alta geçer (editör kararı).
 - **Kapak:** sayı içindeki sürüm kapaksızdır. OJS'ye tek tek yüklenecek sürüm `--kapak` ile üretilir; görsel kitap bilgilerinin soluna gelir (JPG/PNG, en az 800 piksel genişlik).
 - **Sayfa:** `ilk_sayfa` yazılınca numaralar ve atıf satırındaki aralık kendiliğinden dolar; boşken `[ ]` kalır.
 - **Sayıyı yeniden birleştirmek:** `tools/sayi_birlestir.py`. İçindekiler `design/covers/vol11-no22-final/issue22-front.html` dosyasındadır.
