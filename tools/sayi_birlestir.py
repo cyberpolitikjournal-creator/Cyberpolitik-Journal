@@ -13,6 +13,7 @@ for a in arts:
 w.set_page_label(0,1,prefix='Cover ');w.set_page_label(2,n-1,style=L.LOWERCASE_ROMAN);w.set_page_label(n,(belirsiz[0][0] if belirsiz else len(w.pages))-1,style=L.DECIMAL,start=int(first))
 say={}
 for b,s,t in belirsiz:
+    if t.startswith('Notes'):w.set_page_label(b,s,prefix='Notlar ',style=L.DECIMAL);continue
     tur='Yorum' if t.startswith(('Commentary','Yorum')) else 'İnceleme';say[tur]=say.get(tur,0)+1
     w.set_page_label(b,s,prefix=f'{tur} {say[tur]} – ',style=L.DECIMAL)
 w.add_metadata({'/Title':title,'/Author':'Cyberpolitik Journal'});w.write(out);print(len(w.pages),'sayfa')

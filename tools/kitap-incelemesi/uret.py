@@ -1,8 +1,8 @@
 """Kitap incelemesini dergi düzeninde dizer: bilgi.json + metin.md -> Word ve PDF.
 Kullanım: python3 uret.py <inceleme klasörü> [--kapak kapak.jpg] [--cikti <klasör>]
 
-Yorum: bilgi.json içinde "tur": "yorum" ise kitap alanı yerine baslik, atif_baslik, ozet ve anahtar okunur;
-ilk sayfa araştırma makalesi gibi (özet kutusuyla), etiketi COMMENTARY / YORUM olarak dizilir.
+Yorum ve makale: bilgi.json içinde "tur": "yorum" ya da "makale" ise kitap alanı yerine baslik, atif_baslik, ozet ve
+anahtar okunur; ilk sayfa özet kutusuyla dizilir. İkinci dildeki özet için ozet2 ve anahtar2 eklenir.
 Kapak: --kapak verilirse görsel, kitap bilgilerinin soluna konur; verilmezse kapaksız dizilir.
 Sayfa: bilgi.json içindeki "ilk_sayfa" boşsa (null) sayfa yerleri [ ] olarak kalır.
 Biçimler ve üst/alt bilgiler dizilmiş makaleden (TEMEL) alınır, böylece makalelerle aynı görünür."""
@@ -19,7 +19,9 @@ ETIKET = {
     'tr': dict(tur='KİTAP İNCELEMESİ', inc='İNCELEYEN', atif='ATIF', lis='LİSANS', lang='tr-TR',
                kalip=('[', ' adlı kitabın incelemesi, {}]')),
 }
-YORUM = {'en': ('COMMENTARY', 'ABSTRACT', 'KEYWORDS'), 'tr': ('YORUM', 'ÖZ', 'ANAHTAR KELİMELER')}
+OZET = {'en': ('ABSTRACT', 'KEYWORDS'), 'tr': ('ÖZ', 'ANAHTAR KELİMELER')}
+YAZI = {('yorum', 'en'): 'COMMENTARY', ('yorum', 'tr'): 'YORUM', ('makale', 'en'): 'RESEARCH ARTICLE', ('makale', 'tr'): 'ARAŞTIRMA MAKALESİ'}
+SON = ('Declarations', 'Beyanlar', 'Acknowledgements', 'Teşekkür', 'About the Author', 'Yazar Hakkında')
 KAPAK_EN = 3.3  # cm; yükseklik görselin oranından hesaplanır
 EMU = 360000
 
@@ -117,20 +119,46 @@ def kitap_kutusu(z, b, kapak):
 
 
 def ozet_kutusu(b):
-    """Makaledeki özet ve anahtar kelime kutusu."""
+    """Makaledeki özet ve anahtar kelime kutusu; ozet2 varsa ikinci dilde bir kutu daha."""
     kutu = '<w:pBdr>' + ''.join(f'<w:{x} w:val="single" w:color="EDF4F5" w:sz="6" w:space="8"/>' for x in ('top', 'left', 'bottom', 'right')) + '</w:pBdr><w:shd w:fill="EDF4F5" w:color="auto" w:val="clear"/>'
     gir = '<w:ind w:left="170" w:right="170"/>'
-    _, oz, an = YORUM[b['dil']]
-    return (p('CPJAbstract', r(oz, KUCUK), kutu + '<w:spacing w:after="60"/>' + gir) + p('CPJAbstract', r(b['ozet']), kutu + gir)
-            + p('CPJAbstract', r(an, KUCUK.replace('"40"', '"30"').replace('"16"', '"15"')), kutu + '<w:spacing w:after="20"/>' + gir)
-            + p('CPJAbstract', r('; '.join(b['anahtar']), '<w:i/><w:iCs/><w:sz w:val="21"/><w:szCs w:val="21"/>'), kutu + '<w:spacing w:after="0"/>' + gir + '<w:jc w:val="left"/>')
-            + '<w:p><w:pPr><w:spacing w:after="0" w:line="200" w:lineRule="exact"/></w:pPr></w:p>')
+    o = ''
+    for ek, dil in (('', b['dil']), ('2', 'tr' if b['dil'] == 'en' else 'en')):
+        if not b.get('ozet' + ek): continue
+        oz, an = OZET[dil]
+        o += (p('CPJAbstract', r(oz, KUCUK), '<w:keepNext/>' + kutu + '<w:spacing w:after="60"/>' + gir) + p('CPJAbstract', r(b['ozet' + ek]), kutu + gir)
+              + p('CPJAbstract', r(an, KUCUK.replace('"40"', '"30"').replace('"16"', '"15"')), '<w:keepNext/>' + kutu + '<w:spacing w:after="20"/>' + gir)
+              + p('CPJAbstract', r('; '.join(b['anahtar' + ek]), '<w:i/><w:iCs/><w:sz w:val="21"/><w:szCs w:val="21"/>'), kutu + '<w:spacing w:after="0"/>' + gir + '<w:jc w:val="left"/>')
+              + '<w:p><w:pPr><w:spacing w:after="0" w:line="200" w:lineRule="exact"/></w:pPr></w:p>')
+    return o
+
+
+def tablo(z, c, en):
+    """Pandoc tablosu -> dergi tablosu (lacivert başlık satırı, ince ayırıcılar)."""
+    satirlar = [(1, x) for x in c[3][1]] + [(0, x) for g in c[4] for x in g[3]]
+    n = len(satirlar[0][1][1]); en = en or [9014 // n] * n
+    bos = '<w:{} w:val="none" w:color="FFFFFF" w:sz="0"/>'
+    o = ('<w:tbl><w:tblPr><w:tblW w:type="dxa" w:w="9014"/><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>' + ''.join(f'<w:gridCol w:w="{x}"/>' for x in en) + '</w:tblGrid>')
+    for bas, satir in satirlar:
+        o += '<w:tr><w:trPr><w:cantSplit/>' + ('<w:tblHeader/>' if bas else '') + '</w:trPr>'
+        for k, h in enumerate(satir[1]):
+            ic = [x for q in h[4] for x in q['c']]
+            f = LATO + '<w:b/><w:bCs/><w:color w:val="FFFFFF"/>' if bas else kalin('') if k == 0 else LATO
+            alt = ('142E45', 4) if bas else ('C9D4DA', 2)
+            o += (f'<w:tc><w:tcPr><w:tcW w:type="dxa" w:w="{en[k]}"/><w:tcBorders>' + bos.format('top') + bos.format('left')
+                  + f'<w:bottom w:val="single" w:color="{alt[0]}" w:sz="{alt[1]}"/>' + bos.format('right') + '</w:tcBorders>'
+                  + ('<w:shd w:fill="142E45" w:color="auto" w:val="clear"/>' if bas else '')
+                  + '<w:tcMar><w:top w:type="dxa" w:w="40"/><w:left w:type="dxa" w:w="110"/><w:bottom w:type="dxa" w:w="40"/><w:right w:type="dxa" w:w="110"/></w:tcMar>'
+                  + f'<w:vAlign w:val="{"center" if bas else "top"}"/></w:tcPr>'
+                  + p('CPJTableText', z.satir(ic, f + '<w:sz w:val="17"/><w:szCs w:val="17"/>'), '<w:keepNext/><w:jc w:val="left"/>') + '</w:tc>')
+        o += '</w:tr>'
+    return o + '</w:tbl>'
 
 
 def govde(z, b, e, kapak, yol, sayfa):
-    yorum = b.get('tur') == 'yorum'
+    yorum = b.get('tur') in ('yorum', 'makale')
     k = b if yorum else b['kitap']
-    o = p('CPJArticleType', r(YORUM[b['dil']][0] if yorum else e['tur']))
+    o = p('CPJArticleType', r(YAZI[b['tur'], b['dil']] if yorum else e['tur']))
     o += p('Title', r(' '.join(k['baslik'])))  # elle satır bölünmez; başlık satırı doldurur
     if not yorum:
         o += kitap_kutusu(z, b, kapak)
@@ -155,22 +183,29 @@ def govde(z, b, e, kapak, yol, sayfa):
     o += p('CPJMeta', r('DOI  ', kalin('')) + z.link(doi) + r('      ') + r(e['lis'] + '  ', kalin('')) + z.link('https://creativecommons.org/licenses/by-nc-sa/4.0/', 'CC BY-NC-SA 4.0'),
            '<w:pBdr><w:bottom w:val="single" w:color="C9D4DA" w:sz="2" w:space="8"/></w:pBdr>')
     ast = json.loads(subprocess.run(['pandoc', yol, '-f', 'markdown+autolink_bare_uris', '-t', 'json'], check=True, capture_output=True, text=True).stdout)
-    bolum, ilk = '', True
+    bolum, ilk, altyazi = '', True, False
     o += '<w:p><w:pPr><w:spacing w:after="0" w:line="240" w:lineRule="exact"/></w:pPr></w:p>' if ast['blocks'][0]['t'] != 'Header' else ''
     for x in ast['blocks']:
         if x['t'] == 'Header':
             bolum, ilk = duz(x['c'][2]), True
-            son = bolum in ('Declarations', 'Beyanlar', 'About the Author', 'Yazar Hakkında')
+            son = bolum in SON
             o += p('CPJEndHeading' if son else 'Heading1', r(bolum))
         elif x['t'] == 'Para':
             c = x['c']
+            if len(c) == 1 and c[0]['t'] == 'Strong' and re.match(r'(Table|Tablo) \d', duz(c[0]['c'])):
+                o += p('CPJCaptionLabel', r(duz(c[0]['c']))); altyazi = True; continue
+            if altyazi:
+                o += p('CPJCaptionTitle', r(duz(c[0]['c']))); altyazi = False; continue
+            if c[0]['t'] == 'Emph' and duz(c[0]['c']) in ('Note.', 'Not.'):
+                o += p('CPJNote', r(duz(c[0]['c']), LATO + '<w:i/><w:iCs/>') + z.satir(c[1:])); continue
             if bolum in ('References', 'Kaynakça'): stil = 'CPJReference'
-            elif bolum in ('Declarations', 'Beyanlar', 'About the Author', 'Yazar Hakkında'): stil = 'CPJStatement'
+            elif bolum in SON: stil = 'CPJStatement'
             else: stil = 'CPJBodyFirst' if ilk else 'CPJBody'
             onek = ''
             if stil == 'CPJStatement' and c[0]['t'] == 'Strong':
                 onek, c = r(duz(c[0]['c']) + '  ', kalin('<w:sz w:val="17"/><w:szCs w:val="17"/>')), c[2:]
             o += p(stil, onek + z.satir(c)); ilk = False
+        elif x['t'] == 'Table': o += tablo(z, x['c'], b.get('tablo_sutun'))
         else: raise SystemExit('Desteklenmeyen blok: ' + x['t'])
     return o
 
@@ -187,7 +222,7 @@ def uret(klasor, kapak=None, cikti=None):
         g = govde(z, b, e, kapak, f'{klasor}/{b["metin"]}', sayfa)
         gi = zipfile.ZipFile(TEMEL)
         go = zipfile.ZipFile(hedef, 'w', zipfile.ZIP_DEFLATED)
-        yorum = b.get('tur') == 'yorum'
+        yorum = b.get('tur') in ('yorum', 'makale')
         baslik = ' '.join((b if yorum else b['kitap'])['baslik'])
         for i in gi.infolist():
             d = gi.read(i)
