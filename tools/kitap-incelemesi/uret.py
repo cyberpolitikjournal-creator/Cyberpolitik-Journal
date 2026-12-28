@@ -2,7 +2,8 @@
 Kullanım: python3 uret.py <inceleme klasörü> [--kapak kapak.jpg] [--cikti <klasör>]
 
 Yorum ve makale: bilgi.json içinde "tur": "yorum" ya da "makale" ise kitap alanı yerine baslik, atif_baslik, ozet ve
-anahtar okunur; ilk sayfa özet kutusuyla dizilir. İkinci dildeki özet için ozet2 ve anahtar2 eklenir.
+anahtar okunur; ilk sayfa özet kutusuyla dizilir. İkinci dildeki özet için ozet2, anahtar2 ve isteğe bağlı baslik2 eklenir.
+Metinde ## alt başlık, ![açıklama](dosya.png){width=6in} şekil, $...$ yerine düz yazılmış ve tek başına duran [formül]{.f} denklemdir.
 Kapak: --kapak verilirse görsel, kitap bilgilerinin soluna konur; verilmezse kapaksız dizilir.
 Sayfa: bilgi.json içindeki "ilk_sayfa" boşsa (null) sayfa yerleri [ ] olarak kalır.
 Biçimler ve üst/alt bilgiler dizilmiş makaleden (TEMEL) alınır, böylece makalelerle aynı görünür."""
@@ -45,7 +46,7 @@ def boyut(yol):
 
 class Dizgi:
     def __init__(self):
-        self.rel, self.notlar = [], []
+        self.rel, self.notlar, self.gorsel, self.ust = [], [], [], False
 
     def bag(self, url, tur='hyperlink'):
         k = f'rIdK{len(self.rel)}'
@@ -75,6 +76,8 @@ class Dizgi:
             elif t == 'Emph': o += self.satir(c, bicim + '<w:i/><w:iCs/>')
             elif t == 'Strong': o += self.satir(c, bicim + '<w:b/><w:bCs/>')
             elif t == 'Quoted': o += r('“' if c[0]['t'][0] == 'D' else '‘', bicim) + self.satir(c[1], bicim) + r('”' if c[0]['t'][0] == 'D' else '’', bicim)
+            elif t == 'LineBreak': o += '<w:r><w:br/></w:r>'
+            elif t == 'Subscript' or (t == 'Superscript' and self.ust): o += self.satir(c, bicim + f'<w:vertAlign w:val="{t.lower()}"/>')
             elif t in ('Underline', 'Superscript', 'Strikeout'): o += self.satir(c, bicim)
             elif t == 'Link': o += self.link(c[2][0], duz(c[1]))
             elif t == 'Note':
@@ -126,7 +129,8 @@ def ozet_kutusu(b):
     for ek, dil in (('', b['dil']), ('2', 'tr' if b['dil'] == 'en' else 'en')):
         if not b.get('ozet' + ek): continue
         oz, an = OZET[dil]
-        o += (p('CPJAbstract', r(oz, KUCUK), '<w:keepNext/>' + kutu + '<w:spacing w:after="60"/>' + gir) + p('CPJAbstract', r(b['ozet' + ek]), kutu + gir)
+        o += (p('CPJAbstract', r(oz, KUCUK), '<w:keepNext/>' + kutu + '<w:spacing w:after="60"/>' + gir)
+              + (p('CPJAbstract', r(b['baslik2'], '<w:b/><w:bCs/><w:color w:val="142E45"/>'), '<w:keepNext/>' + kutu + '<w:spacing w:after="60"/>' + gir + '<w:jc w:val="left"/>') if ek and b.get('baslik2') else '') + p('CPJAbstract', r(b['ozet' + ek]), kutu + gir)
               + p('CPJAbstract', r(an, KUCUK.replace('"40"', '"30"').replace('"16"', '"15"')), '<w:keepNext/>' + kutu + '<w:spacing w:after="20"/>' + gir)
               + p('CPJAbstract', r('; '.join(b['anahtar' + ek]), '<w:i/><w:iCs/><w:sz w:val="21"/><w:szCs w:val="21"/>'), kutu + '<w:spacing w:after="0"/>' + gir + '<w:jc w:val="left"/>')
               + '<w:p><w:pPr><w:spacing w:after="0" w:line="200" w:lineRule="exact"/></w:pPr></w:p>')
@@ -137,6 +141,7 @@ def tablo(z, c, en):
     """Pandoc tablosu -> dergi tablosu (lacivert başlık satırı, ince ayırıcılar)."""
     satirlar = [(1, x) for x in c[3][1]] + [(0, x) for g in c[4] for x in g[3]]
     n = len(satirlar[0][1][1]); en = en or [9014 // n] * n
+    dar, sayi = (60 if n > 5 else 110), re.compile(r'[+−-]?[\d.,]+$')
     bos = '<w:{} w:val="none" w:color="FFFFFF" w:sz="0"/>'
     o = ('<w:tbl><w:tblPr><w:tblW w:type="dxa" w:w="9014"/><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>' + ''.join(f'<w:gridCol w:w="{x}"/>' for x in en) + '</w:tblGrid>')
     for bas, satir in satirlar:
@@ -148,9 +153,9 @@ def tablo(z, c, en):
             o += (f'<w:tc><w:tcPr><w:tcW w:type="dxa" w:w="{en[k]}"/><w:tcBorders>' + bos.format('top') + bos.format('left')
                   + f'<w:bottom w:val="single" w:color="{alt[0]}" w:sz="{alt[1]}"/>' + bos.format('right') + '</w:tcBorders>'
                   + ('<w:shd w:fill="142E45" w:color="auto" w:val="clear"/>' if bas else '')
-                  + '<w:tcMar><w:top w:type="dxa" w:w="40"/><w:left w:type="dxa" w:w="110"/><w:bottom w:type="dxa" w:w="40"/><w:right w:type="dxa" w:w="110"/></w:tcMar>'
+                  + '<w:tcMar><w:top w:type="dxa" w:w="40"/><w:left w:type="dxa" w:w="' + str(dar) + '"/><w:bottom w:type="dxa" w:w="40"/><w:right w:type="dxa" w:w="' + str(dar) + '"/></w:tcMar>'
                   + f'<w:vAlign w:val="{"center" if bas else "top"}"/></w:tcPr>'
-                  + p('CPJTableText', z.satir(ic, f + '<w:sz w:val="17"/><w:szCs w:val="17"/>'), '<w:keepNext/><w:jc w:val="left"/>') + '</w:tc>')
+                  + p('CPJTableText', z.satir(ic, f + '<w:sz w:val="17"/><w:szCs w:val="17"/>'), '<w:keepNext/><w:jc w:val="%s"/>' % ('center' if n > 5 and k and all(sayi.match(duz([v for q in w[1][k][4] for v in q['c']])) for t, w in satirlar if not t) else 'left')) + '</w:tc>')
         o += '</w:tr>'
     return o + '</w:tbl>'
 
@@ -182,21 +187,30 @@ def govde(z, b, e, kapak, yol, sayfa):
     o += p('CPJMeta', r(e['atif'] + '  ', kalin('<w:spacing w:val="20"/>')) + eser + r('Cyberpolitik Journal', it) + r(', ', LATO) + r('11', it) + r(f'(22), {sayfa}. ', LATO) + z.link(doi))
     o += p('CPJMeta', r('DOI  ', kalin('')) + z.link(doi) + r('      ') + r(e['lis'] + '  ', kalin('')) + z.link('https://creativecommons.org/licenses/by-nc-sa/4.0/', 'CC BY-NC-SA 4.0'),
            '<w:pBdr><w:bottom w:val="single" w:color="C9D4DA" w:sz="2" w:space="8"/></w:pBdr>')
-    ast = json.loads(subprocess.run(['pandoc', yol, '-f', 'markdown+autolink_bare_uris', '-t', 'json'], check=True, capture_output=True, text=True).stdout)
-    bolum, ilk, altyazi = '', True, False
+    ast = json.loads(subprocess.run(['pandoc', yol, '-f', 'markdown+autolink_bare_uris-implicit_figures', '-t', 'json'], check=True, capture_output=True, text=True).stdout)
+    bolum, ilk, altyazi, tn = '', True, False, 0
+    z.ust = b.get('ust_simge', False)
     o += '<w:p><w:pPr><w:spacing w:after="0" w:line="240" w:lineRule="exact"/></w:pPr></w:p>' if ast['blocks'][0]['t'] != 'Header' else ''
     for x in ast['blocks']:
-        if x['t'] == 'Header':
+        if x['t'] == 'Header' and x['c'][0] == 2:
+            o += p('Heading2', r(duz(x['c'][2]))); ilk = True
+        elif x['t'] == 'Header':
             bolum, ilk = duz(x['c'][2]), True
             son = bolum in SON
             o += p('CPJEndHeading' if son else 'Heading1', r(bolum))
         elif x['t'] == 'Para':
             c = x['c']
-            if len(c) == 1 and c[0]['t'] == 'Strong' and re.match(r'(Table|Tablo) \d', duz(c[0]['c'])):
+            if len(c) == 1 and c[0]['t'] == 'Strong' and re.match(r'(Table|Tablo|Figure|Şekil) \d', duz(c[0]['c'])):
                 o += p('CPJCaptionLabel', r(duz(c[0]['c']))); altyazi = True; continue
             if altyazi:
                 o += p('CPJCaptionTitle', r(duz(c[0]['c']))); altyazi = False; continue
-            if c[0]['t'] == 'Emph' and duz(c[0]['c']) in ('Note.', 'Not.'):
+            if c[0]['t'] == 'Image':
+                _, ac, (dosya, _) = c[0]['c']; tam = os.path.join(os.path.dirname(yol), dosya); w, h = boyut(tam)
+                en = int(float(dict(c[0]['c'][0][2])['width'][:-2]) * 914400); z.gorsel.append(tam)
+                o += p('CPJBodyFirst', z.resim('media/' + dosya, en, en * h // w, dosya, duz(ac), 950 + 2 * len(z.gorsel)), '<w:keepNext/><w:spacing w:before="60" w:after="80" w:line="240" w:lineRule="auto"/><w:jc w:val="center"/>'); continue
+            if c[0]['t'] == 'Span' and 'f' in c[0]['c'][0][1]:
+                o += p('CPJEquation', z.satir(c[0]['c'][1])); ilk = True; continue
+            if c[0]['t'] == 'Emph' and duz(c[0]['c']) in ('Note.', 'Not.', 'Source:', 'Kaynak:'):
                 o += p('CPJNote', r(duz(c[0]['c']), LATO + '<w:i/><w:iCs/>') + z.satir(c[1:])); continue
             if bolum in ('References', 'Kaynakça'): stil = 'CPJReference'
             elif bolum in SON: stil = 'CPJStatement'
@@ -205,7 +219,7 @@ def govde(z, b, e, kapak, yol, sayfa):
             if stil == 'CPJStatement' and c[0]['t'] == 'Strong':
                 onek, c = r(duz(c[0]['c']) + '  ', kalin('<w:sz w:val="17"/><w:szCs w:val="17"/>')), c[2:]
             o += p(stil, onek + z.satir(c)); ilk = False
-        elif x['t'] == 'Table': o += tablo(z, x['c'], b.get('tablo_sutun'))
+        elif x['t'] == 'Table': o += tablo(z, x['c'], (b['tablo_sutun'][tn] if isinstance(b['tablo_sutun'][0], list) else b['tablo_sutun']) if b.get('tablo_sutun') else None); tn += 1
         else: raise SystemExit('Desteklenmeyen blok: ' + x['t'])
     return o
 
@@ -259,6 +273,7 @@ def uret(klasor, kapak=None, cikti=None):
                     if f'Extension="{uz}"' not in s: s = s.replace('<Default ', f'<Default Extension="{uz}" ContentType="image/{tip}"/><Default ', 1)
                 d = s.encode()
             go.writestr(n, d)
+        for tam in z.gorsel: go.write(tam, 'word/media/' + os.path.basename(tam))
         if kapak: go.write(kapak, 'word/media/kapak' + os.path.splitext(kapak)[1].lower())
         go.close()
         subprocess.run(['soffice', '--headless', '--convert-to', 'pdf', '--outdir', cikti, hedef], check=True, capture_output=True)
